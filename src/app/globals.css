@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+@theme {
+  /* Volcanic Black & Obsidian Surfaces */
+  --color-ink: #050509;
+  --color-abyss: #080B13;
+  --color-obsidian: #0D1220;
+  --color-charcoal: #141B2E;
+
+  /* Phoenix Red + Dark Orange-Fire Shades (bridging University Red & Phoenix Flame) */
+  --color-crimson: #7A0A12;
+  --color-fire: #FF2525;
+  --color-ember: #FF4D1A;
+  --color-amber-flame: #FF7A18;
+
+  /* University Blue + Electric / Plasma Blue Shades */
+  --color-royal: #0A1D4E;
+  --color-cobalt: #143C6E;
+  --color-volt: #176BFF;
+  --color-neon: #00BFFF;
+
+  /* Crisp White & Ash Typography */
+  --color-bone: #FFFFFF;
+  --color-ivory: #E6EBF5;
+  --color-ash: #94A3B8;
+
+  --font-display: var(--font-chakra), system-ui, sans-serif;
+  --font-body: var(--font-barlow), system-ui, sans-serif;
+}
+
+html {
+  overflow-x: clip;
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-ink);
+  color: var(--color-ivory);
+  font-family: var(--font-body);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-ember);
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-neon);
+  outline-offset: 3px;
+}
+
+/* Dark Volcanic Phoenix Backdrop: Obsidian + Crimson/Dark-Orange Embers + University Blue Aura */
+.backdrop-phoenix {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(60% 48% at 12% 95%, rgb(255 37 37 / 0.14), transparent 65%),
+    radial-gradient(45% 38% at 22% 85%, rgb(255 77 26 / 0.1), transparent 60%),
+    radial-gradient(52% 44% at 92% 8%, rgb(23 107 255 / 0.16), transparent 65%),
+    radial-gradient(38% 30% at 78% 18%, rgb(0 191 255 / 0.08), transparent 60%),
+    linear-gradient(180deg, #050509 0%, #080B13 52%, #070911 100%);
+}
+
+.backdrop-phoenix::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.025) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, black 20%, transparent 100%);
+}
+
+.backdrop-phoenix::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(95% 80% at 50% 40%, transparent 45%, rgb(5 5 9 / 0.72));
+}
+
+.ember {
+  position: absolute;
+  bottom: -14px;
+  left: var(--x);
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 10px 2px var(--c);
+  opacity: 0;
+  animation: rise var(--d) linear var(--delay) infinite;
+}
+
+@keyframes rise {
+  0% {
+    transform: translate(0, 0) scale(0.9);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate(var(--drift), -108vh) scale(0.35);
+    opacity: 0;
+  }
+}
+
+.glow-phoenix-title {
+  text-shadow:
+    0 0 28px rgb(255 37 37 / 0.48),
+    0 0 64px rgb(255 77 26 / 0.32),
+    0 0 90px rgb(23 107 255 / 0.28);
+  animation: pulse-flame 5s ease-in-out infinite;
+}
+
+@keyframes pulse-flame {
+  50% {
+    text-shadow:
+      0 0 36px rgb(255 37 37 / 0.65),
+      0 0 80px rgb(255 122 24 / 0.42),
+      0 0 110px rgb(0 191 255 / 0.38);
+  }
+}
+
+.phoenix-fb {
+  animation: fbfloat 7s ease-in-out infinite;
+}
+
+@keyframes fbfloat {
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+/* Chamfered corner clip utility for cyber-phoenix cards */
+.phoenix-card {
+  position: relative;
+  background: linear-gradient(155deg, rgb(14 19 34 / 0.88), rgb(8 11 19 / 0.94));
+  backdrop-filter: blur(14px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .ember {
+    display: none;
+  }
+  .glow-phoenix-title,
+  .phoenix-fb {
+    animation: none;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}

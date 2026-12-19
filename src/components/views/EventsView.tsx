@@ -7,14 +7,16 @@ import { FEST } from '@/config/fest'
 import { isHttps } from '@/lib/validate'
 import { Notice, Page, Reveal, Title } from '@/components/ui'
 
-const isFireCategory = (c: string) => ['Coding', 'Gaming', 'Cultural'].includes(c)
+const isFireCategory = (c: string) => ['Technical', 'Cultural'].includes(c)
 
 const Badge = ({ c }: { c: string }) => (
   <span
     className={`inline-block border px-2.5 py-0.5 font-display text-[10px] uppercase tracking-widest ${
-      isFireCategory(c)
-        ? 'border-ember/60 bg-fire/10 text-amber-flame'
-        : 'border-neon/60 bg-volt/10 text-neon'
+      c === 'placeholder'
+        ? 'border-amber-flame/50 bg-amber-flame/10 text-amber-200'
+        : isFireCategory(c)
+          ? 'border-ember/60 bg-fire/10 text-amber-flame'
+          : 'border-neon/60 bg-volt/10 text-neon'
     }`}
   >
     {c}
@@ -77,21 +79,25 @@ function Modal({ ev, onClose }: { ev: FestEvent; onClose: () => void }) {
           </button>
         </div>
 
-        <p className="mt-4 leading-relaxed text-ivory/80">{ev.description}</p>
+        <p className="mt-4 whitespace-pre-line leading-relaxed text-ivory/80">
+          {ev.description === 'placeholder' ? 'Description: placeholder' : ev.description}
+        </p>
 
         <dl className="mt-6 grid grid-cols-1 gap-3 text-sm sm:grid-cols-2">
-          <Row k="When" v={whenText(ev)} />
+          <Row k="When" v={ev.when} />
           <Row k="Venue" v={ev.venue} />
+          <Row k="Entry Fee" v={ev.entryFee} />
           <Row k="Prize" v={ev.prize} />
           <Row k="Category" v={ev.category} />
+          <Row k="Student Coordinator" v={ev.coordinator} />
         </dl>
 
         <h3 className="mt-6 font-display text-sm uppercase tracking-widest text-neon">
           Rules &amp; regulations
         </h3>
         <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm text-ivory/75">
-          {ev.rules.map((r) => (
-            <li key={r}>{r}</li>
+          {ev.rules.map((r, idx) => (
+            <li key={idx}>{r}</li>
           ))}
         </ul>
 
@@ -102,11 +108,11 @@ function Modal({ ev, onClose }: { ev: FestEvent; onClose: () => void }) {
             rel="noopener noreferrer"
             className="mt-8 inline-block border border-fire bg-gradient-to-r from-fire/25 to-ember/25 px-7 py-3 font-display text-sm uppercase tracking-widest text-bone transition hover:from-fire hover:to-ember"
           >
-            Register
+            Register Now
           </a>
         ) : (
           <p className="mt-8 border border-white/15 bg-ink/50 px-4 py-3 text-sm text-ash">
-            Registration link will be added soon.
+            Registration Link: <span className="text-amber-200">placeholder</span>
           </p>
         )}
       </motion.div>
@@ -220,9 +226,14 @@ export default function EventsView() {
                   <h2 className="mt-3 font-display text-xl uppercase tracking-wider text-bone">
                     {e.name}
                   </h2>
-                  <p className="mt-2 text-sm text-ivory/70">{e.short}</p>
+                  <p className="mt-2 text-sm text-ivory/70">
+                    {e.short === 'placeholder' ? 'Description: placeholder' : e.short}
+                  </p>
                   <p className="mt-4 font-display text-xs uppercase tracking-widest text-ash">
                     {whenText(e)} · {e.venue}
+                  </p>
+                  <p className="mt-1.5 font-display text-[11px] uppercase tracking-widest text-neon/90">
+                    Fee: {e.entryFee} · Prize: {e.prize}
                   </p>
                 </div>
               </button>

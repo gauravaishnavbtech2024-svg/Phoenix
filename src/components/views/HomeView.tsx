@@ -222,11 +222,14 @@ export default function HomeView() {
                     <h3 className="mt-5 font-display text-xl font-semibold uppercase tracking-wider text-bone">
                       {ev.name}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-ash">{ev.short}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-ash">
+                      {ev.short === 'placeholder' ? 'Description: placeholder' : ev.short}
+                    </p>
                   </div>
-                  <p className="mt-6 border-t border-white/10 pt-4 font-display text-[11px] uppercase tracking-widest text-ivory/70">
-                    {whenText(ev)}
-                  </p>
+                  <div className="mt-6 border-t border-white/10 pt-4 font-display text-[11px] uppercase tracking-widest text-ivory/70">
+                    <p>{whenText(ev)} · {ev.venue}</p>
+                    <p className="mt-1 text-neon/90">Fee: {ev.entryFee} · Prize: {ev.prize}</p>
+                  </div>
                 </Link>
               </Reveal>
             )

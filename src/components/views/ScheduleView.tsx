@@ -5,18 +5,20 @@ import { EVENTS } from '@/config/events'
 import { FEST } from '@/config/fest'
 import { Notice, Page, Title } from '@/components/ui'
 
-const days = [...new Set(EVENTS.map((e) => e.day))].sort()
+const days = [1, 2]
 
 export default function ScheduleView() {
   const [day, setDay] = useState(days[0])
-  const items = EVENTS.filter((e) => e.day === day).sort((a, b) => a.start.localeCompare(b.start))
+  const items = EVENTS.filter((e) => e.days.includes(day))
+  const unscheduled = EVENTS.filter((e) => e.days.length === 0)
 
   return (
     <Page>
       <Title kicker="Timeline">Schedule</Title>
       {FEST.placeholderContent && (
         <Notice>
-          Draft schedule — the Day 1 / Day 2 split is tentative, and timings, venues and dates will be announced.
+          Event timings are yet to be announced. Multi-day events appear on both Day 1 and Day 2; events with
+          missing dates are listed under Schedule TBA (placeholder).
         </Notice>
       )}
 
@@ -56,19 +58,48 @@ export default function ScheduleView() {
               }`}
             >
               <p className="font-display text-sm tracking-widest text-neon">
-                {e.start === 'TBA' ? 'Time TBA' : `${e.start} – ${e.end}`}
+                {e.when}
                 {e.featured && <span className="ml-3 text-amber-flame">★ Featured</span>}
               </p>
               <h2 className="mt-1.5 font-display text-xl uppercase tracking-wider text-bone">
                 {e.name}
               </h2>
               <p className="mt-1 text-sm text-ash">
-                {e.category} · {e.venue}
+                Category: {e.category} · Venue: {e.venue}
+              </p>
+              <p className="mt-1 text-xs text-ivory/70">
+                Entry Fee: {e.entryFee} · Prize: {e.prize} · Coordinator: {e.coordinator}
               </p>
             </div>
           </li>
         ))}
       </ol>
+
+      {unscheduled.length > 0 && (
+        <div className="mt-14 border-t border-white/10 pt-10">
+          <h2 className="mb-6 font-display text-lg uppercase tracking-[.28em] text-amber-flame">
+            Date Pending (placeholder)
+          </h2>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {unscheduled.map((e) => (
+              <div key={e.id} className="phoenix-card border border-white/10 p-5">
+                <p className="font-display text-xs uppercase tracking-widest text-amber-200">
+                  When: {e.when}
+                </p>
+                <h3 className="mt-1.5 font-display text-lg uppercase tracking-wider text-bone">
+                  {e.name}
+                </h3>
+                <p className="mt-1 text-sm text-ash">
+                  Category: {e.category} · Venue: {e.venue}
+                </p>
+                <p className="mt-1 text-xs text-ivory/70">
+                  Entry Fee: {e.entryFee} · Coordinator: {e.coordinator}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
     </Page>
   )
 }

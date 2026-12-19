@@ -35,7 +35,7 @@ export default function LocationView() {
                 href={dir}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-8 inline-block border border-volt bg-volt/20 px-8 py-3 font-display text-sm uppercase tracking-widest text-bone transition hover:bg-volt hover:shadow-[0_0_26px_rgb(23_107_255/0.5)]"
+                className="mt-8 inline-block w-full border border-volt bg-volt/20 px-8 py-3 text-center font-display text-sm uppercase tracking-widest text-bone transition hover:bg-volt hover:shadow-[0_0_26px_rgb(23_107_255/0.5)] sm:w-auto"
               >
                 Get directions
               </a>

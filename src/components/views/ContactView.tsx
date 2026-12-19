@@ -148,13 +148,13 @@ export default function ContactView() {
               tabIndex={-1}
               autoComplete="off"
               aria-hidden="true"
-              className="absolute -left-[9999px] h-0 w-0 opacity-0"
+              className="sr-only"
               name="website"
             />
 
             <button
               disabled={status === 'sending'}
-              className="border border-fire bg-gradient-to-r from-fire/25 to-ember/20 px-8 py-3 font-display text-sm uppercase tracking-widest text-bone transition hover:from-fire hover:to-ember hover:shadow-[0_0_24px_rgb(255_77_26/0.45)] disabled:opacity-50"
+              className="w-full border border-fire bg-gradient-to-r from-fire/25 to-ember/20 px-8 py-3 font-display text-sm uppercase tracking-widest text-bone transition hover:from-fire hover:to-ember hover:shadow-[0_0_24px_rgb(255_77_26/0.45)] disabled:opacity-50 sm:w-auto"
             >
               {status === 'sending' ? 'Sending...' : 'Send message'}
             </button>

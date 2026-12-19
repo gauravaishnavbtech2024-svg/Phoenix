@@ -140,11 +140,29 @@ body {
   }
 }
 
+a,
+button {
+  touch-action: manipulation;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 /* Chamfered corner clip utility for cyber-phoenix cards */
 .phoenix-card {
   position: relative;
-  background: linear-gradient(155deg, rgb(14 19 34 / 0.88), rgb(8 11 19 / 0.94));
-  backdrop-filter: blur(14px);
+  background: linear-gradient(155deg, rgb(14 19 34 / 0.9), rgb(8 11 19 / 0.95));
+  backdrop-filter: blur(8px);
+}
+@media (min-width: 768px) {
+  .phoenix-card {
+    backdrop-filter: blur(14px);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

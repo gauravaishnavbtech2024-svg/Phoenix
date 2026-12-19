@@ -4,21 +4,21 @@ import { ReactNode, useEffect, useRef, useState } from 'react'
 import { motion, useInView } from 'framer-motion'
 
 export const Page = ({ children }: { children: ReactNode }) => (
-  <section className="mx-auto max-w-7xl px-5 pb-24 pt-28 sm:px-8">{children}</section>
+  <section className="mx-auto max-w-7xl px-4 pb-16 pt-24 sm:px-8 sm:pb-24 sm:pt-28">{children}</section>
 )
 
 export const Title = ({ kicker, children }: { kicker?: string; children: ReactNode }) => (
-  <header className="mb-12">
+  <header className="mb-10 sm:mb-12">
     {kicker && (
-      <p className="mb-3 inline-flex items-center gap-2 font-display text-xs uppercase tracking-[.45em] text-neon">
+      <p className="mb-3 inline-flex items-center gap-2 font-display text-xs uppercase tracking-[.3em] text-neon sm:tracking-[.45em]">
         <span className="inline-block h-1.5 w-1.5 rotate-45 bg-ember shadow-[0_0_8px_#FF4D1A]" />
         {kicker}
       </p>
     )}
-    <h1 className="bg-gradient-to-r from-bone via-bone to-ivory/80 bg-clip-text font-display text-[clamp(2.1rem,5.8vw,4rem)] font-bold uppercase leading-tight tracking-wider text-transparent">
+    <h1 className="bg-gradient-to-r from-bone via-bone to-ivory/80 bg-clip-text font-display text-[clamp(1.85rem,5.8vw,4rem)] font-bold uppercase leading-tight tracking-wider text-transparent">
       {children}
     </h1>
-    <div className="mt-5 h-[2px] w-28 bg-gradient-to-r from-fire via-amber-flame to-volt shadow-[0_0_14px_rgb(255_77_26/0.5)]" />
+    <div className="mt-4 h-[2px] w-24 bg-gradient-to-r from-fire via-amber-flame to-volt shadow-[0_0_14px_rgb(255_77_26/0.5)] sm:mt-5 sm:w-28" />
   </header>
 )
 
@@ -33,10 +33,10 @@ export const Reveal = ({
 }) => (
   <motion.div
     className={className}
-    initial={{ opacity: 0, y: 24 }}
+    initial={{ opacity: 0, y: 20 }}
     whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true, margin: '-50px' }}
-    transition={{ duration: 0.65, delay, ease: 'easeOut' }}
+    viewport={{ once: true, amount: 'some' }}
+    transition={{ duration: 0.55, delay, ease: 'easeOut' }}
   >
     {children}
   </motion.div>

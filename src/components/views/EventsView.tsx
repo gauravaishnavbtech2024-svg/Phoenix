@@ -63,7 +63,7 @@ function Modal({ ev, onClose }: { ev: FestEvent; onClose: () => void }) {
         <div className="flex items-start justify-between gap-4">
           <div>
             <Badge c={ev.category} />
-            <h2 className="mt-3 font-display text-3xl font-bold uppercase tracking-wider text-bone">
+            <h2 className="mt-3 font-display text-2xl font-bold uppercase tracking-wider text-bone sm:text-3xl">
               {ev.name}
             </h2>
           </div>
@@ -79,7 +79,7 @@ function Modal({ ev, onClose }: { ev: FestEvent; onClose: () => void }) {
 
         <p className="mt-4 leading-relaxed text-ivory/80">{ev.description}</p>
 
-        <dl className="mt-6 grid grid-cols-2 gap-3 text-sm">
+        <dl className="mt-6 grid grid-cols-1 gap-3 text-sm sm:grid-cols-2">
           <Row k="When" v={whenText(ev)} />
           <Row k="Venue" v={ev.venue} />
           <Row k="Prize" v={ev.prize} />
@@ -139,13 +139,17 @@ export default function EventsView() {
       )}
 
       <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by category">
+        <div
+          className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 md:mx-0 md:flex-wrap md:overflow-visible md:px-0 md:pb-0"
+          role="group"
+          aria-label="Filter by category"
+        >
           {['All', ...CATEGORIES].map((c) => (
             <button
               key={c}
               onClick={() => setCat(c)}
               aria-pressed={cat === c}
-              className={`border px-3.5 py-2 font-display text-xs uppercase tracking-widest transition ${
+              className={`shrink-0 border px-3.5 py-2 font-display text-xs uppercase tracking-widest transition ${
                 cat === c
                   ? 'border-volt bg-volt/20 text-bone shadow-[0_0_16px_rgb(23_107_255/0.45)]'
                   : 'border-white/15 bg-obsidian/60 text-ash hover:border-ember/60 hover:text-bone'

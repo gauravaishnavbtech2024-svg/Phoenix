@@ -2,7 +2,7 @@
 
 import { ReactNode, useEffect, useRef } from 'react'
 import { usePathname } from 'next/navigation'
-import { AnimatePresence, MotionConfig, motion } from 'framer-motion'
+import { MotionConfig, motion } from 'framer-motion'
 import Backdrop from './Backdrop'
 import Navbar from './Navbar'
 import Footer from './Footer'
@@ -31,17 +31,14 @@ export default function AppShell({ children }: { children: ReactNode }) {
 
       <Navbar />
       <main ref={mainRef} id="main" tabIndex={-1} className="relative z-10 min-h-svh outline-none">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={pathname}
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
-          >
-            {children}
-          </motion.div>
-        </AnimatePresence>
+        <motion.div
+          key={pathname}
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.22, ease: 'easeOut' }}
+        >
+          {children}
+        </motion.div>
       </main>
       <Footer />
     </MotionConfig>

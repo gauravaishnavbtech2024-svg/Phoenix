@@ -20,34 +20,34 @@ export default function HomeView() {
   return (
     <>
       {/* Full-Bleed Summit-Inspired Hero + Floating Metrics Bar */}
-      <section className="relative z-10 mx-auto flex min-h-svh max-w-7xl flex-col justify-between px-5 pb-8 pt-24 sm:px-8 sm:pt-28">
-        <div className="my-auto max-w-3xl py-6">
-          <div className="mb-5 inline-flex w-fit items-center gap-2.5 border border-white/15 bg-obsidian/80 px-3.5 py-1.5 backdrop-blur-md">
-            <span className="h-2 w-2 rounded-full bg-neon shadow-[0_0_10px_#00BFFF]" />
-            <span className="font-display text-[11px] uppercase tracking-[.3em] text-ivory/90">
+      <section className="relative z-10 mx-auto flex min-h-svh max-w-7xl flex-col justify-between px-4 pb-8 pt-24 sm:px-8 sm:pt-28">
+        <div className="my-auto max-w-3xl py-4 sm:py-6">
+          <div className="mb-5 inline-flex max-w-full items-center gap-2.5 border border-white/15 bg-obsidian/80 px-3 py-1.5 backdrop-blur-md sm:px-3.5">
+            <span className="h-2 w-2 shrink-0 rounded-full bg-neon shadow-[0_0_10px_#00BFFF]" />
+            <span className="font-display text-[10px] uppercase tracking-[.16em] text-ivory/90 sm:text-[11px] sm:tracking-[.3em]">
               {FEST.collegeName} · Annual TechFest
             </span>
           </div>
 
-          <h1 className="glow-phoenix-title bg-gradient-to-r from-fire via-ember via-55% to-bone bg-clip-text font-display text-[clamp(3.6rem,13.5vw,8.8rem)] font-bold leading-[0.95] tracking-[.06em] text-transparent">
+          <h1 className="glow-phoenix-title bg-gradient-to-r from-fire via-ember via-55% to-bone bg-clip-text font-display text-[clamp(2.65rem,13.5vw,8.8rem)] font-bold leading-[0.95] tracking-[.05em] text-transparent sm:tracking-[.06em]">
             {FEST.name}
           </h1>
 
           <div className="mt-3 flex flex-wrap items-center gap-4">
-            <p className="font-display text-[clamp(1rem,3vw,1.65rem)] uppercase tracking-[.48em] text-neon">
+            <p className="font-display text-[clamp(0.92rem,3.2vw,1.65rem)] uppercase tracking-[.26em] text-neon sm:tracking-[.48em]">
               {FEST.tagline}
             </p>
             <span className="hidden h-px w-16 bg-gradient-to-r from-neon to-transparent sm:inline-block" />
           </div>
 
-          <p className="mt-6 max-w-xl border-l-2 border-ember pl-4 text-base leading-relaxed text-ivory/85 sm:text-lg">
+          <p className="mt-5 max-w-xl border-l-2 border-ember pl-4 text-base leading-relaxed text-ivory/85 sm:mt-6 sm:text-lg">
             “{FEST.slogan}”
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-4">
+          <div className="mt-7 flex flex-wrap items-center gap-3 sm:mt-8 sm:gap-4">
             <Link
               href="/events"
-              className="group inline-flex items-center gap-2 border border-fire bg-gradient-to-r from-fire via-ember to-amber-flame px-7 py-3.5 font-display text-sm font-semibold uppercase tracking-[.22em] text-bone shadow-[0_0_28px_rgb(255_77_26/0.4)] transition hover:brightness-110 hover:shadow-[0_0_38px_rgb(255_77_26/0.65)]"
+              className="group inline-flex w-full items-center justify-center gap-2 border border-fire bg-gradient-to-r from-fire via-ember to-amber-flame px-6 py-3.5 font-display text-sm font-semibold uppercase tracking-[.22em] text-bone shadow-[0_0_28px_rgb(255_77_26/0.4)] transition hover:brightness-110 hover:shadow-[0_0_38px_rgb(255_77_26/0.65)] sm:w-auto sm:px-7"
             >
               Explore Events
               <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -55,14 +55,14 @@ export default function HomeView() {
 
             <Link
               href="/about"
-              className="inline-flex items-center gap-2 border border-volt/80 bg-royal/45 px-7 py-3.5 font-display text-sm uppercase tracking-[.22em] text-bone shadow-[0_0_24px_rgb(23_107_255/0.22)] backdrop-blur transition hover:bg-volt hover:shadow-[0_0_32px_rgb(23_107_255/0.55)]"
+              className="inline-flex w-full items-center justify-center gap-2 border border-volt/80 bg-royal/45 px-6 py-3.5 font-display text-sm uppercase tracking-[.22em] text-bone shadow-[0_0_24px_rgb(23_107_255/0.22)] backdrop-blur transition hover:bg-volt hover:shadow-[0_0_32px_rgb(23_107_255/0.55)] sm:w-auto sm:px-7"
             >
               Discover Phoenix
             </Link>
 
             <Link
               href="/schedule"
-              className="inline-flex items-center gap-2 px-3 py-3 font-display text-xs uppercase tracking-[.28em] text-ash transition hover:text-neon"
+              className="inline-flex items-center gap-2 px-1 py-2 font-display text-xs uppercase tracking-[.26em] text-ash transition hover:text-neon sm:px-3 sm:py-3"
             >
               <Calendar className="h-3.5 w-3.5 text-ember" />
               View Schedule
@@ -73,36 +73,43 @@ export default function HomeView() {
         </div>
 
         {/* Floating Metrics Bar */}
-        <div className="phoenix-card relative mt-4 grid grid-cols-2 border border-white/15 shadow-[0_18px_60px_rgb(0_0_0/0.75)] md:grid-cols-4">
-          <div className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-fire via-amber-flame via-50% to-volt" />
-          {FEST.stats.map((s, i) => {
-            const isBlue = i % 2 === 1
-            return (
-              <div
-                key={s.label}
-                className="flex flex-col justify-between border-b border-r border-white/10 px-5 py-4 last:border-r-0 md:border-b-0 [&:nth-child(2)]:border-r-0 md:[&:nth-child(2)]:border-r [&:nth-child(n+3)]:border-b-0"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="font-display text-[11px] uppercase tracking-[.28em] text-ash">
-                    {s.label}
-                  </span>
-                  <span
-                    className={`h-1.5 w-1.5 rotate-45 ${
-                      isBlue
-                        ? 'bg-neon shadow-[0_0_8px_#00BFFF]'
-                        : 'bg-ember shadow-[0_0_8px_#FF4D1A]'
-                    }`}
-                  />
+        <div className="phoenix-card relative mt-4 border border-white/15 shadow-[0_18px_60px_rgb(0_0_0/0.75)]">
+          <div className="pointer-events-none h-[2px] w-full bg-gradient-to-r from-fire via-amber-flame via-50% to-volt" />
+          <div className="grid grid-cols-2 md:grid-cols-4">
+            {FEST.stats.map((s, i) => {
+              const isBlue = i % 2 === 1
+              const borderClasses = [
+                i % 2 === 0 ? 'border-r border-white/10' : 'md:border-r md:border-white/10',
+                i < 2 ? 'border-b border-white/10 md:border-b-0' : '',
+                i === FEST.stats.length - 1 ? 'md:border-r-0' : '',
+              ].join(' ')
+              return (
+                <div
+                  key={s.label}
+                  className={`flex flex-col justify-between px-4 py-3.5 sm:px-5 sm:py-4 ${borderClasses}`}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-display text-[10px] uppercase tracking-[.22em] text-ash sm:text-[11px] sm:tracking-[.28em]">
+                      {s.label}
+                    </span>
+                    <span
+                      className={`h-1.5 w-1.5 shrink-0 rotate-45 ${
+                        isBlue
+                          ? 'bg-neon shadow-[0_0_8px_#00BFFF]'
+                          : 'bg-ember shadow-[0_0_8px_#FF4D1A]'
+                      }`}
+                    />
+                  </div>
+                  <div className="mt-1.5 flex items-baseline justify-between gap-2">
+                    <span className="font-display text-2xl font-bold sm:text-3xl">
+                      <Counter to={s.value} suffix={s.suffix} />
+                    </span>
+                    <span className="hidden text-[11px] text-ash/75 sm:inline">{STAT_META[i] ?? ''}</span>
+                  </div>
                 </div>
-                <div className="mt-1.5 flex items-baseline justify-between gap-2">
-                  <span className="font-display text-2xl font-bold sm:text-3xl">
-                    <Counter to={s.value} suffix={s.suffix} />
-                  </span>
-                  <span className="hidden text-[11px] text-ash/75 sm:inline">{STAT_META[i] ?? ''}</span>
-                </div>
-              </div>
-            )
-          })}
+              )
+            })}
+          </div>
         </div>
       </section>
 

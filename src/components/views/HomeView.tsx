@@ -6,6 +6,7 @@ import { FEST } from '@/config/fest'
 import { EVENTS, whenText } from '@/config/events'
 import Countdown from '@/components/Countdown'
 import { Counter, Reveal } from '@/components/ui'
+import EventVector from '@/components/EventVector'
 
 const STAT_META = [
   'Across 7 tracks',
@@ -202,31 +203,40 @@ export default function HomeView() {
               <Reveal key={ev.id} delay={i * 0.06}>
                 <Link
                   href="/events"
-                  className={`phoenix-card group flex h-full flex-col justify-between border p-6 transition duration-300 hover:-translate-y-1.5 ${
+                  className={`phoenix-card group flex h-full flex-col justify-between overflow-hidden border transition duration-300 hover:-translate-y-1.5 ${
                     isFire
                       ? 'border-ember/30 hover:border-ember hover:shadow-[0_12px_36px_rgb(255_77_26/0.25)]'
                       : 'border-volt/30 hover:border-volt hover:shadow-[0_12px_36px_rgb(23_107_255/0.25)]'
                   }`}
                 >
                   <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <span
-                        className={`inline-block border px-2.5 py-0.5 font-display text-[10px] uppercase tracking-widest ${
-                          isFire ? 'border-ember/60 text-amber-flame' : 'border-neon/60 text-neon'
-                        }`}
-                      >
-                        {ev.category}
-                      </span>
-                      <ArrowUpRight className="h-4 w-4 text-ash transition group-hover:text-bone" />
+                    <div className="relative h-32 overflow-hidden border-b border-white/10 bg-ink">
+                      <EventVector
+                        id={ev.id}
+                        category={ev.category}
+                        className="transition duration-500 group-hover:scale-105"
+                      />
                     </div>
-                    <h3 className="mt-5 font-display text-xl font-semibold uppercase tracking-wider text-bone">
-                      {ev.name}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-ash">
-                      {ev.short === 'placeholder' ? 'Description: placeholder' : ev.short}
-                    </p>
+                    <div className="p-5 pb-0">
+                      <div className="flex items-center justify-between gap-2">
+                        <span
+                          className={`inline-block border px-2.5 py-0.5 font-display text-[10px] uppercase tracking-widest ${
+                            isFire ? 'border-ember/60 text-amber-flame' : 'border-neon/60 text-neon'
+                          }`}
+                        >
+                          {ev.category}
+                        </span>
+                        <ArrowUpRight className="h-4 w-4 text-ash transition group-hover:text-bone" />
+                      </div>
+                      <h3 className="mt-4 font-display text-xl font-semibold uppercase tracking-wider text-bone">
+                        {ev.name}
+                      </h3>
+                      <p className="mt-2 text-sm leading-relaxed text-ash">
+                        {ev.short === 'placeholder' ? 'Description: placeholder' : ev.short}
+                      </p>
+                    </div>
                   </div>
-                  <div className="mt-6 border-t border-white/10 pt-4 font-display text-[11px] uppercase tracking-widest text-ivory/70">
+                  <div className="mx-5 mb-5 mt-5 border-t border-white/10 pt-4 font-display text-[11px] uppercase tracking-widest text-ivory/70">
                     <p>{whenText(ev)} · {ev.venue}</p>
                     <p className="mt-1 text-neon/90">Fee: {ev.entryFee} · Prize: {ev.prize}</p>
                   </div>

@@ -6,6 +6,7 @@ import { CATEGORIES, EVENTS, FestEvent, whenText } from '@/config/events'
 import { FEST } from '@/config/fest'
 import { isHttps } from '@/lib/validate'
 import { Notice, Page, Reveal, Title } from '@/components/ui'
+import EventVector from '@/components/EventVector'
 
 const isFireCategory = (c: string) => ['Technical', 'Cultural'].includes(c)
 
@@ -77,6 +78,12 @@ function Modal({ ev, onClose }: { ev: FestEvent; onClose: () => void }) {
           >
             ✕
           </button>
+        </div>
+
+        <div className="mb-5 overflow-hidden border border-white/10">
+          <div className="h-36 sm:h-44">
+            <EventVector id={ev.id} category={ev.category} />
+          </div>
         </div>
 
         <p className="mt-4 whitespace-pre-line leading-relaxed text-ivory/80">
@@ -193,24 +200,14 @@ export default function EventsView() {
                     : 'border-white/10 hover:border-volt/70 hover:shadow-[0_12px_40px_rgb(23_107_255/0.25)]'
                 }`}
               >
-                <div
-                  className={`relative grid h-36 place-items-center overflow-hidden bg-gradient-to-br ${
-                    fire
-                      ? 'from-crimson/55 via-ember/20 to-obsidian'
-                      : 'from-royal/75 via-volt/20 to-obsidian'
-                  }`}
-                >
-                  <span
-                    className={`font-display text-7xl font-bold transition duration-500 group-hover:scale-125 ${
-                      fire
-                        ? 'text-ember/20 group-hover:text-ember/35'
-                        : 'text-neon/20 group-hover:text-neon/35'
-                    }`}
-                  >
-                    {e.name.slice(0, 2).toUpperCase()}
-                  </span>
+                <div className="relative h-40 overflow-hidden bg-ink">
+                  <EventVector
+                    id={e.id}
+                    category={e.category}
+                    className="transition duration-500 group-hover:scale-105"
+                  />
                   {e.featured && (
-                    <span className="absolute right-3 top-3 border border-amber-flame/50 bg-ink/80 px-2 py-0.5 font-display text-[10px] uppercase tracking-widest text-amber-flame">
+                    <span className="absolute right-3 top-3 border border-amber-flame/50 bg-ink/85 px-2 py-0.5 font-display text-[10px] uppercase tracking-widest text-amber-flame">
                       ★ Featured
                     </span>
                   )}

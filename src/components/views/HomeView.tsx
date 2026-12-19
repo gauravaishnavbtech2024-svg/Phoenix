@@ -7,6 +7,7 @@ import { EVENTS, whenText } from '@/config/events'
 import Countdown from '@/components/Countdown'
 import { Counter, Reveal } from '@/components/ui'
 import EventVector from '@/components/EventVector'
+import PhoenixTitleReveal from '@/components/PhoenixTitleReveal'
 
 const STAT_META = [
   'Across 7 tracks',
@@ -30,16 +31,7 @@ export default function HomeView() {
             </span>
           </div>
 
-          <h1 className="glow-phoenix-title bg-gradient-to-r from-fire via-ember via-55% to-bone bg-clip-text font-display text-[clamp(2.65rem,13.5vw,8.8rem)] font-bold leading-[0.95] tracking-[.05em] text-transparent sm:tracking-[.06em]">
-            {FEST.name}
-          </h1>
-
-          <div className="mt-3 flex flex-wrap items-center gap-4">
-            <p className="font-display text-[clamp(0.92rem,3.2vw,1.65rem)] uppercase tracking-[.26em] text-neon sm:tracking-[.48em]">
-              {FEST.tagline}
-            </p>
-            <span className="hidden h-px w-16 bg-gradient-to-r from-neon to-transparent sm:inline-block" />
-          </div>
+          <PhoenixTitleReveal />
 
           <p className="mt-5 max-w-xl border-l-2 border-ember pl-4 text-base leading-relaxed text-ivory/85 sm:mt-6 sm:text-lg">
             “{FEST.slogan}”

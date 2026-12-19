@@ -30,11 +30,11 @@ export default function AppShell({ children }: { children: ReactNode }) {
       <Backdrop embers />
 
       <Navbar />
-      <main ref={mainRef} id="main" tabIndex={-1} className="relative min-h-svh outline-none">
+      <main ref={mainRef} id="main" tabIndex={-1} className="relative z-10 min-h-svh outline-none">
         <motion.div
           key={pathname}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.22, ease: 'easeOut' }}
         >
           {children}

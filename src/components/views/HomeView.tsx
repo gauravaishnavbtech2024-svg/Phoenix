@@ -23,7 +23,7 @@ export default function HomeView() {
     <>
       {/* Full-Bleed Summit-Inspired Hero + Floating Metrics Bar */}
       <section className="relative z-10 mx-auto flex min-h-svh max-w-7xl flex-col justify-between px-4 pb-8 pt-24 sm:px-8 sm:pt-28">
-        <div className="relative z-10 my-auto max-w-3xl py-4 sm:py-6">
+        <div className="mx-auto my-auto flex max-w-4xl flex-col items-center py-4 text-center sm:py-6">
           <div className="mb-5 inline-flex max-w-full items-center gap-2.5 border border-white/15 bg-obsidian/80 px-3 py-1.5 backdrop-blur-md sm:px-3.5">
             <span className="h-2 w-2 shrink-0 rounded-full bg-neon shadow-[0_0_10px_#4D8EFF]" />
             <span className="font-display text-[10px] uppercase tracking-[.16em] text-ivory/90 sm:text-[11px] sm:tracking-[.3em]">
@@ -33,11 +33,11 @@ export default function HomeView() {
 
           <PhoenixTitleReveal />
 
-          <p className="mt-5 max-w-xl border-l-2 border-ember pl-4 text-base leading-relaxed text-ivory/85 sm:mt-6 sm:text-lg">
+          <p className="mt-5 max-w-xl px-2 text-base leading-relaxed text-ivory/85 sm:mt-6 sm:text-lg">
             “{FEST.slogan}”
           </p>
 
-          <div className="mt-7 flex flex-wrap items-center gap-3 sm:mt-8 sm:gap-4">
+          <div className="mt-7 flex w-full flex-wrap items-center justify-center gap-3 sm:mt-8 sm:w-auto sm:gap-4">
             <Link
               href="/events"
               className="group inline-flex w-full items-center justify-center gap-2 border border-fire bg-gradient-to-r from-fire via-ember to-amber-flame px-6 py-3.5 font-display text-sm font-semibold uppercase tracking-[.22em] text-bone shadow-[0_0_28px_rgb(255_77_26/0.4)] transition hover:brightness-110 hover:shadow-[0_0_38px_rgb(255_77_26/0.65)] sm:w-auto sm:px-7"

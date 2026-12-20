@@ -56,12 +56,11 @@ export default function PhoenixTitleReveal() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.2, delay: 0.08 }}
-          className="mt-3 flex flex-wrap items-center gap-4"
+          className="mt-3 flex flex-wrap items-center justify-center gap-4"
         >
-          <p className="font-display text-[clamp(0.92rem,3.2vw,1.65rem)] uppercase tracking-[.26em] text-neon sm:tracking-[.48em]">
+          <p className="pl-[.26em] font-display text-[clamp(0.92rem,3.2vw,1.65rem)] uppercase tracking-[.26em] text-neon sm:pl-[.48em] sm:tracking-[.48em]">
             {FEST.tagline}
           </p>
-          <span className="hidden h-px w-16 bg-gradient-to-r from-neon to-transparent sm:inline-block" />
         </motion.div>
       </>
     )
@@ -70,7 +69,7 @@ export default function PhoenixTitleReveal() {
   return (
     <>
       {/* Stage 1: "PHOENIX" written into appearance by glowing ashes */}
-      <div className="relative w-fit overflow-visible">
+      <div className="relative mx-auto w-fit overflow-visible">
         <h1
           aria-label={FEST.name}
           className="glow-phoenix-title font-display text-[clamp(2.65rem,13.5vw,8.8rem)] font-bold leading-[0.95] tracking-[.05em] sm:tracking-[.06em]"
@@ -149,11 +148,11 @@ export default function PhoenixTitleReveal() {
       </div>
 
       {/* Stage 2: "INFERNO REBORN" written into appearance by glowing ashes */}
-      <div className="relative mt-3 flex flex-wrap items-center gap-4">
+      <div className="relative mt-3 flex flex-wrap items-center justify-center gap-4">
         <div className="relative inline-block">
           <p
             aria-label={FEST.tagline}
-            className="font-display text-[clamp(0.92rem,3.2vw,1.65rem)] uppercase tracking-[.26em] text-neon sm:tracking-[.48em]"
+            className="pl-[.26em] font-display text-[clamp(0.92rem,3.2vw,1.65rem)] uppercase tracking-[.26em] text-neon sm:pl-[.48em] sm:tracking-[.48em]"
           >
             {TAGLINE_CHARS.map((ch, idx) => {
               const charDelay = 1.12 + (idx / Math.max(1, TAGLINE_CHARS.length - 1)) * 0.95
@@ -226,14 +225,6 @@ export default function PhoenixTitleReveal() {
             ))}
           </div>
         </div>
-
-        <motion.span
-          initial={{ scaleX: 0, opacity: 0 }}
-          animate={{ scaleX: 1, opacity: 1 }}
-          transition={{ duration: 0.45, delay: 2.12, ease: [0.16, 1, 0.3, 1] }}
-          style={{ transformOrigin: 'left center' }}
-          className="hidden h-px w-16 bg-gradient-to-r from-neon to-transparent sm:inline-block"
-        />
       </div>
     </>
   )

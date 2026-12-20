@@ -41,5 +41,4 @@ export const NAV = [
   { label: 'Schedule', to: '/schedule' },
   { label: 'Contact', to: '/contact' },
   { label: 'Location', to: '/location' },
-  { label: 'Poster Phoenix', to: '/poster-phoenix' },
 ]

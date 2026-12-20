@@ -116,7 +116,7 @@ body {
 
 .font-phoenix {
   font-family: var(--font-phoenix);
-  -webkit-text-stroke: 0.04em #ffffff;
+  -webkit-text-stroke: 0.015em rgb(255 255 255 / 0.78);
   paint-order: stroke fill;
 }
 

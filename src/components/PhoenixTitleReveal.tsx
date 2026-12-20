@@ -44,21 +44,39 @@ export default function PhoenixTitleReveal() {
   if (reduced) {
     return (
       <>
-        <motion.h1
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.2 }}
-          className="glow-phoenix-title bg-gradient-to-r from-fire via-ember via-55% to-bone bg-clip-text font-display text-[clamp(2.65rem,13.5vw,8.8rem)] font-bold leading-[0.95] tracking-[.05em] text-transparent sm:tracking-[.06em]"
-        >
-          {FEST.name}
-        </motion.h1>
+        <div className="relative mx-auto w-fit">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-x-10 -inset-y-4 -z-10 rounded-full blur-3xl"
+            style={{
+              background:
+                'radial-gradient(ellipse at center, rgba(229, 22, 36, 0.5) 0%, rgba(255, 36, 56, 0.22) 48%, transparent 74%)',
+            }}
+          />
+          <motion.h1
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.2 }}
+            className="font-phoenix glow-phoenix-title bg-gradient-to-b from-fire via-ember to-amber-flame bg-clip-text text-[clamp(2.85rem,13.5vw,8.8rem)] font-normal leading-[0.95] tracking-[.06em] text-transparent"
+          >
+            {FEST.name}
+          </motion.h1>
+        </div>
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.2, delay: 0.08 }}
-          className="mt-3 flex flex-wrap items-center justify-center gap-4"
+          className="relative mt-3 flex flex-wrap items-center justify-center gap-4"
         >
-          <p className="pl-[.26em] font-display text-[clamp(0.92rem,3.2vw,1.65rem)] uppercase tracking-[.26em] text-neon sm:pl-[.48em] sm:tracking-[.48em]">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-x-8 -inset-y-3 -z-10 rounded-full blur-2xl"
+            style={{
+              background:
+                'radial-gradient(ellipse at center, rgba(77, 142, 255, 0.45) 0%, rgba(30, 79, 168, 0.24) 52%, transparent 76%)',
+            }}
+          />
+          <p className="glow-inferno-subtitle pl-[.26em] font-display text-[clamp(0.92rem,3.2vw,1.65rem)] uppercase tracking-[.26em] text-neon sm:pl-[.48em] sm:tracking-[.48em]">
             {FEST.tagline}
           </p>
         </motion.div>
@@ -70,9 +88,22 @@ export default function PhoenixTitleReveal() {
     <>
       {/* Stage 1: "PHOENIX" written into appearance by glowing ashes */}
       <div className="relative mx-auto w-fit overflow-visible">
+        {/* Ambient crimson/scarlet halo behind PHOENIX */}
+        <motion.div
+          aria-hidden="true"
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1.0, delay: 0.2, ease: 'easeOut' }}
+          className="pointer-events-none absolute -inset-x-10 -inset-y-4 -z-10 rounded-full blur-3xl"
+          style={{
+            background:
+              'radial-gradient(ellipse at center, rgba(229, 22, 36, 0.55) 0%, rgba(255, 36, 56, 0.24) 48%, transparent 74%)',
+          }}
+        />
+
         <h1
           aria-label={FEST.name}
-          className="glow-phoenix-title font-display text-[clamp(2.65rem,13.5vw,8.8rem)] font-bold leading-[0.95] tracking-[.05em] sm:tracking-[.06em]"
+          className="font-phoenix glow-phoenix-title text-[clamp(2.85rem,13.5vw,8.8rem)] font-normal leading-[0.95] tracking-[.06em]"
         >
           {TITLE_CHARS.map((ch, idx) => {
             const charDelay = 0.16 + (idx / Math.max(1, TITLE_CHARS.length - 1)) * 0.78
@@ -150,9 +181,22 @@ export default function PhoenixTitleReveal() {
       {/* Stage 2: "INFERNO REBORN" written into appearance by glowing ashes */}
       <div className="relative mt-3 flex flex-wrap items-center justify-center gap-4">
         <div className="relative inline-block">
+          {/* Ambient royal/electric-blue halo behind INFERNO REBORN */}
+          <motion.div
+            aria-hidden="true"
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1.0, delay: 1.15, ease: 'easeOut' }}
+            className="pointer-events-none absolute -inset-x-8 -inset-y-3 -z-10 rounded-full blur-2xl"
+            style={{
+              background:
+                'radial-gradient(ellipse at center, rgba(77, 142, 255, 0.48) 0%, rgba(30, 79, 168, 0.26) 52%, transparent 76%)',
+            }}
+          />
+
           <p
             aria-label={FEST.tagline}
-            className="pl-[.26em] font-display text-[clamp(0.92rem,3.2vw,1.65rem)] uppercase tracking-[.26em] text-neon sm:pl-[.48em] sm:tracking-[.48em]"
+            className="glow-inferno-subtitle pl-[.26em] font-display text-[clamp(0.92rem,3.2vw,1.65rem)] uppercase tracking-[.26em] text-neon sm:pl-[.48em] sm:tracking-[.48em]"
           >
             {TAGLINE_CHARS.map((ch, idx) => {
               const charDelay = 1.12 + (idx / Math.max(1, TAGLINE_CHARS.length - 1)) * 0.95

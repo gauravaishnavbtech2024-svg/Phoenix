@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Barlow, Chakra_Petch } from 'next/font/google'
+import { Barlow, Chakra_Petch, Graduate } from 'next/font/google'
 import AppShell from '@/components/AppShell'
 import './globals.css'
 
@@ -14,6 +14,13 @@ const barlow = Barlow({
   subsets: ['latin'],
   weight: ['400', '500', '600'],
   variable: '--font-barlow',
+  display: 'swap',
+})
+
+const graduate = Graduate({
+  subsets: ['latin'],
+  weight: ['400'],
+  variable: '--font-graduate',
   display: 'swap',
 })
 
@@ -35,7 +42,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${chakra.variable} ${barlow.variable}`}>
+    <html lang="en" className={`${chakra.variable} ${barlow.variable} ${graduate.variable}`}>
       <body>
         <AppShell>{children}</AppShell>
       </body>

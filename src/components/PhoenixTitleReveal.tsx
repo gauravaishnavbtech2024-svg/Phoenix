@@ -85,7 +85,7 @@ export default function PhoenixTitleReveal() {
                 'radial-gradient(ellipse at center, rgba(77, 142, 255, 0.48) 0%, rgba(30, 79, 168, 0.26) 52%, transparent 76%)',
             }}
           />
-          <p className="glow-inferno-subtitle pl-[.12em] font-display text-[clamp(0.95rem,3.2vw,1.65rem)] font-bold uppercase tracking-[.12em] text-neon sm:pl-[.2em] sm:tracking-[.2em]">
+          <p className="glow-inferno-subtitle pl-[.12em] font-display text-[clamp(1.2rem,4vw,2.25rem)] font-bold uppercase tracking-[.12em] sm:pl-[.2em] sm:tracking-[.2em]">
             {FEST.tagline}
           </p>
         </div>
@@ -128,7 +128,7 @@ export default function PhoenixTitleReveal() {
                 'radial-gradient(ellipse at center, rgba(77, 142, 255, 0.45) 0%, rgba(30, 79, 168, 0.24) 52%, transparent 76%)',
             }}
           />
-          <p className="glow-inferno-subtitle pl-[.12em] font-display text-[clamp(0.95rem,3.2vw,1.65rem)] font-bold uppercase tracking-[.12em] text-neon sm:pl-[.2em] sm:tracking-[.2em]">
+          <p className="glow-inferno-subtitle pl-[.12em] font-display text-[clamp(1.2rem,4vw,2.25rem)] font-bold uppercase tracking-[.12em] sm:pl-[.2em] sm:tracking-[.2em]">
             {FEST.tagline}
           </p>
         </motion.div>
@@ -248,7 +248,7 @@ export default function PhoenixTitleReveal() {
 
           <p
             aria-label={FEST.tagline}
-            className="glow-inferno-subtitle pl-[.12em] font-display text-[clamp(0.95rem,3.2vw,1.65rem)] font-bold uppercase tracking-[.12em] text-neon sm:pl-[.2em] sm:tracking-[.2em]"
+            className="glow-inferno-subtitle pl-[.12em] font-display text-[clamp(1.2rem,4vw,2.25rem)] font-bold uppercase tracking-[.12em] sm:pl-[.2em] sm:tracking-[.2em]"
           >
             {TAGLINE_CHARS.map((ch, idx) => {
               const charDelay = 1.12 + (idx / Math.max(1, TAGLINE_CHARS.length - 1)) * 0.95

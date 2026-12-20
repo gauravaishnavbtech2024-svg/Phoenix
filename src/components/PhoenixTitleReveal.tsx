@@ -72,7 +72,7 @@ export default function PhoenixTitleReveal() {
                 'radial-gradient(ellipse at center, rgba(229, 22, 36, 0.55) 0%, rgba(255, 36, 56, 0.24) 48%, transparent 74%)',
             }}
           />
-          <h1 className="font-phoenix glow-phoenix-title bg-gradient-to-b from-fire via-ember to-amber-flame bg-clip-text text-[clamp(2.85rem,13.5vw,8.8rem)] font-bold leading-[0.95] tracking-[.01em] text-transparent">
+          <h1 className="font-phoenix glow-phoenix-title text-[clamp(2.85rem,13.5vw,8.8rem)] font-bold leading-[0.95] tracking-[.01em]">
             {FEST.name}
           </h1>
         </div>
@@ -109,7 +109,7 @@ export default function PhoenixTitleReveal() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.2 }}
-            className="font-phoenix glow-phoenix-title bg-gradient-to-b from-fire via-ember to-amber-flame bg-clip-text text-[clamp(2.85rem,13.5vw,8.8rem)] font-bold leading-[0.95] tracking-[.01em] text-transparent"
+            className="font-phoenix glow-phoenix-title text-[clamp(2.85rem,13.5vw,8.8rem)] font-bold leading-[0.95] tracking-[.01em]"
           >
             {FEST.name}
           </motion.h1>
@@ -170,7 +170,7 @@ export default function PhoenixTitleReveal() {
                   ease: [0.16, 1, 0.3, 1],
                 }}
                 style={{ willChange: 'transform, opacity' }}
-                className="inline-block bg-gradient-to-b from-fire via-ember to-amber-flame bg-clip-text text-transparent"
+                className="inline-block"
               >
                 {ch}
               </motion.span>

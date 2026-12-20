@@ -116,22 +116,27 @@ body {
 
 .font-phoenix {
   font-family: var(--font-phoenix);
-  -webkit-text-stroke: 0.015em rgb(255 255 255 / 0.78);
+  color: #ff1f34;
+  -webkit-text-stroke: 0.014em rgb(255 255 255 / 0.85);
   paint-order: stroke fill;
 }
 
 .glow-phoenix-title {
-  filter:
-    drop-shadow(0 0 22px rgb(229 22 36 / 0.68))
-    drop-shadow(0 0 48px rgb(255 36 56 / 0.42));
-  animation: pulse-flame 5s ease-in-out infinite;
+  text-shadow:
+    0 4px 18px rgb(4 9 23 / 0.95),
+    0 0 24px rgb(255 31 52 / 0.95),
+    0 0 56px rgb(255 36 56 / 0.75),
+    0 0 96px rgb(229 22 36 / 0.55);
+  animation: pulse-flame 4.5s ease-in-out infinite;
 }
 
 @keyframes pulse-flame {
   50% {
-    filter:
-      drop-shadow(0 0 30px rgb(229 22 36 / 0.85))
-      drop-shadow(0 0 68px rgb(255 36 56 / 0.58));
+    text-shadow:
+      0 4px 18px rgb(4 9 23 / 0.95),
+      0 0 32px rgb(255 31 52 / 1),
+      0 0 72px rgb(255 45 65 / 0.85),
+      0 0 115px rgb(229 22 36 / 0.65);
   }
 }
 

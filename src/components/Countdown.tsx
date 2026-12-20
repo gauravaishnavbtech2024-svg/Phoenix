@@ -17,7 +17,7 @@ export default function Countdown() {
   if (isNaN(target)) {
     return (
       <div className="mt-7 inline-flex w-fit items-center gap-3 border border-white/15 bg-obsidian/75 px-4 py-2 backdrop-blur">
-        <span className="h-2 w-2 rounded-full bg-ember shadow-[0_0_10px_#FF4D1A]" />
+        <span className="h-2 w-2 rounded-full bg-ember shadow-[0_0_10px_#E51624]" />
         <p className="font-display text-[11px] uppercase tracking-[.32em] text-ivory/85">
           Festival dates to be announced
         </p>

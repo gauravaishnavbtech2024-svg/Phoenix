@@ -11,14 +11,14 @@ export const Title = ({ kicker, children }: { kicker?: string; children: ReactNo
   <header className="mb-10 sm:mb-12">
     {kicker && (
       <p className="mb-3 inline-flex items-center gap-2 font-display text-xs uppercase tracking-[.3em] text-neon sm:tracking-[.45em]">
-        <span className="inline-block h-1.5 w-1.5 rotate-45 bg-ember shadow-[0_0_8px_#FF4D1A]" />
+        <span className="inline-block h-1.5 w-1.5 rotate-45 bg-ember shadow-[0_0_8px_#E51624]" />
         {kicker}
       </p>
     )}
     <h1 className="bg-gradient-to-r from-bone via-bone to-ivory/80 bg-clip-text font-display text-[clamp(1.85rem,5.8vw,4rem)] font-bold uppercase leading-tight tracking-wider text-transparent">
       {children}
     </h1>
-    <div className="mt-4 h-[2px] w-24 bg-gradient-to-r from-fire via-amber-flame to-volt shadow-[0_0_14px_rgb(255_77_26/0.5)] sm:mt-5 sm:w-28" />
+    <div className="mt-4 h-[2px] w-24 bg-gradient-to-r from-fire via-amber-flame to-volt shadow-[0_0_14px_rgb(229_22_36/0.5)] sm:mt-5 sm:w-28" />
   </header>
 )
 

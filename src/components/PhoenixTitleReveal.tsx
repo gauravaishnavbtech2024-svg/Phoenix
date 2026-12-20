@@ -113,7 +113,7 @@ export default function PhoenixTitleReveal() {
             style={{ willChange: 'transform, opacity' }}
             className="absolute inset-y-0 left-0 w-full"
           >
-            <span className="absolute right-0 top-1/2 h-3.5 w-3.5 -translate-y-1/2 rounded-full bg-amber-flame shadow-[0_0_20px_5px_#FF4D1A,0_0_34px_6px_#FF2525]" />
+            <span className="absolute right-0 top-1/2 h-3.5 w-3.5 -translate-y-1/2 rounded-full bg-ember shadow-[0_0_20px_5px_#E51624,0_0_34px_6px_#FF2438]" />
           </motion.div>
 
           {titleAsh.map((m) => (
@@ -140,8 +140,8 @@ export default function PhoenixTitleReveal() {
               }}
               className={`absolute rounded-full ${
                 m.isBlue
-                  ? 'bg-neon shadow-[0_0_8px_#00BFFF]'
-                  : 'bg-ember shadow-[0_0_10px_#FF4D1A]'
+                  ? 'bg-neon shadow-[0_0_8px_#4D8EFF]'
+                  : 'bg-fire shadow-[0_0_10px_#E51624]'
               }`}
             />
           ))}
@@ -192,7 +192,7 @@ export default function PhoenixTitleReveal() {
               style={{ willChange: 'transform, opacity' }}
               className="absolute inset-y-0 left-0 w-full"
             >
-              <span className="absolute right-0 top-1/2 h-2.5 w-2.5 -translate-y-1/2 rounded-full bg-amber-flame shadow-[0_0_14px_3px_#FF4D1A,0_0_24px_4px_#00BFFF]" />
+              <span className="absolute right-0 top-1/2 h-2.5 w-2.5 -translate-y-1/2 rounded-full bg-ember shadow-[0_0_14px_3px_#E51624,0_0_24px_4px_#4D8EFF]" />
             </motion.div>
 
             {taglineAsh.map((m) => (
@@ -219,8 +219,8 @@ export default function PhoenixTitleReveal() {
                 }}
                 className={`absolute rounded-full ${
                   m.isBlue
-                    ? 'bg-neon shadow-[0_0_8px_#00BFFF]'
-                    : 'bg-ember shadow-[0_0_8px_#FF4D1A]'
+                    ? 'bg-neon shadow-[0_0_8px_#4D8EFF]'
+                    : 'bg-fire shadow-[0_0_8px_#E51624]'
                 }`}
               />
             ))}

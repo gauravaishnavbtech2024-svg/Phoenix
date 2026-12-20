@@ -43,7 +43,7 @@ export default function Navbar() {
       >
         <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-8" aria-label="Primary">
           <Link href="/" className="group flex items-center gap-2.5">
-            <span className="inline-block h-2.5 w-2.5 rotate-45 bg-gradient-to-br from-fire via-ember to-volt shadow-[0_0_12px_#FF4D1A]" />
+            <span className="inline-block h-2.5 w-2.5 rotate-45 bg-gradient-to-br from-fire via-ember to-volt shadow-[0_0_12px_#E51624]" />
             <span className="bg-gradient-to-r from-bone via-fire to-ember bg-clip-text font-display text-lg font-bold tracking-[.22em] text-transparent transition group-hover:brightness-125 sm:text-xl sm:tracking-[.26em]">
               {FEST.name}
             </span>
@@ -69,7 +69,7 @@ export default function Navbar() {
                       <motion.span
                         layoutId="nav-active"
                         transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                        className="absolute inset-x-3 -bottom-px h-[2px] bg-gradient-to-r from-fire via-ember to-volt shadow-[0_0_12px_2px_rgb(255_77_26/0.55),0_0_18px_2px_rgb(23_107_255/0.45)]"
+                        className="absolute inset-x-3 -bottom-px h-[2px] bg-gradient-to-r from-fire via-ember to-volt shadow-[0_0_12px_2px_rgb(229_22_36/0.55),0_0_18px_2px_rgb(30_79_168/0.45)]"
                       />
                     )}
                   </Link>

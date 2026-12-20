@@ -46,8 +46,8 @@ export default function ScheduleView() {
             <span
               className={`absolute -left-[31px] top-2 h-3 w-3 rounded-full sm:-left-[47px] ${
                 i % 2
-                  ? 'bg-neon shadow-[0_0_14px_#00BFFF]'
-                  : 'bg-ember shadow-[0_0_14px_#FF4D1A]'
+                  ? 'bg-neon shadow-[0_0_14px_#4D8EFF]'
+                  : 'bg-ember shadow-[0_0_14px_#E51624]'
               }`}
             />
             <div

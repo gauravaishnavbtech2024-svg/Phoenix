@@ -1,28 +1,28 @@
 @import "tailwindcss";
 
 @theme {
-  /* Volcanic Black & Obsidian Surfaces */
-  --color-ink: #050509;
-  --color-abyss: #080B13;
-  --color-obsidian: #0D1220;
-  --color-charcoal: #141B2E;
+  /* Deep Midnight Navy & Ink Surfaces (from the Phoenix's dark outlines & shadows) */
+  --color-ink: #040917;
+  --color-abyss: #07112B;
+  --color-obsidian: #0A1A40;
+  --color-charcoal: #102454;
 
-  /* Phoenix Red + Dark Orange-Fire Shades (bridging University Red & Phoenix Flame) */
-  --color-crimson: #7A0A12;
-  --color-fire: #FF2525;
-  --color-ember: #FF4D1A;
-  --color-amber-flame: #FF7A18;
+  /* Vivid Scarlet & Deep Crimson Reds (from the Phoenix's main plumage) */
+  --color-crimson: #8F0A14;
+  --color-fire: #E51624;
+  --color-ember: #FF2438;
+  --color-amber-flame: #FF4D4D;
 
-  /* University Blue + Electric / Plasma Blue Shades */
-  --color-royal: #0A1D4E;
-  --color-cobalt: #143C6E;
-  --color-volt: #176BFF;
-  --color-neon: #00BFFF;
+  /* Royal & Cobalt Blues (from the Phoenix's wing & tail mid-tones) */
+  --color-royal: #0C2154;
+  --color-cobalt: #12357A;
+  --color-volt: #1E4FA8;
+  --color-neon: #4D8EFF;
 
-  /* Crisp White & Ash Typography */
-  --color-bone: #FFFFFF;
-  --color-ivory: #E6EBF5;
-  --color-ash: #94A3B8;
+  /* High-Contrast Cool Light Typography */
+  --color-bone: #F8FAFC;
+  --color-ivory: #DCE4F2;
+  --color-ash: #8FA3C7;
 
   --font-display: var(--font-chakra), system-ui, sans-serif;
   --font-body: var(--font-barlow), system-ui, sans-serif;
@@ -44,7 +44,7 @@ body {
 }
 
 ::selection {
-  background: var(--color-ember);
+  background: var(--color-fire);
   color: #ffffff;
 }
 
@@ -53,7 +53,7 @@ body {
   outline-offset: 3px;
 }
 
-/* Dark Volcanic Phoenix Backdrop: Obsidian + Crimson/Dark-Orange Embers + University Blue Aura */
+/* Dark Phoenix Backdrop: Midnight Navy + Scarlet Crimson + Royal Cobalt Glow */
 .backdrop-phoenix {
   position: fixed;
   inset: 0;
@@ -61,11 +61,11 @@ body {
   pointer-events: none;
   overflow: hidden;
   background:
-    radial-gradient(60% 48% at 12% 95%, rgb(255 37 37 / 0.14), transparent 65%),
-    radial-gradient(45% 38% at 22% 85%, rgb(255 77 26 / 0.1), transparent 60%),
-    radial-gradient(52% 44% at 92% 8%, rgb(23 107 255 / 0.16), transparent 65%),
-    radial-gradient(38% 30% at 78% 18%, rgb(0 191 255 / 0.08), transparent 60%),
-    linear-gradient(180deg, #050509 0%, #080B13 52%, #070911 100%);
+    radial-gradient(60% 48% at 12% 95%, rgb(229 22 36 / 0.18), transparent 65%),
+    radial-gradient(45% 38% at 24% 84%, rgb(143 10 20 / 0.14), transparent 60%),
+    radial-gradient(54% 46% at 92% 8%, rgb(30 79 168 / 0.24), transparent 65%),
+    radial-gradient(40% 32% at 76% 20%, rgb(77 142 255 / 0.1), transparent 60%),
+    linear-gradient(180deg, #040917 0%, #07112b 52%, #050c1f 100%);
 }
 
 .backdrop-phoenix::before {
@@ -73,8 +73,8 @@ body {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(to right, rgb(255 255 255 / 0.025) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(255 255 255 / 0.025) 1px, transparent 1px);
+    linear-gradient(to right, rgb(143 163 199 / 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(143 163 199 / 0.04) 1px, transparent 1px);
   background-size: 64px 64px;
   mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, black 20%, transparent 100%);
 }
@@ -83,7 +83,7 @@ body {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(95% 80% at 50% 40%, transparent 45%, rgb(5 5 9 / 0.72));
+  background: radial-gradient(95% 80% at 50% 40%, transparent 45%, rgb(4 9 23 / 0.78));
 }
 
 .ember {
@@ -115,18 +115,18 @@ body {
 
 .glow-phoenix-title {
   text-shadow:
-    0 0 28px rgb(255 37 37 / 0.48),
-    0 0 64px rgb(255 77 26 / 0.32),
-    0 0 90px rgb(23 107 255 / 0.28);
+    0 0 28px rgb(229 22 36 / 0.52),
+    0 0 64px rgb(255 36 56 / 0.34),
+    0 0 92px rgb(30 79 168 / 0.32);
   animation: pulse-flame 5s ease-in-out infinite;
 }
 
 @keyframes pulse-flame {
   50% {
     text-shadow:
-      0 0 36px rgb(255 37 37 / 0.65),
-      0 0 80px rgb(255 122 24 / 0.42),
-      0 0 110px rgb(0 191 255 / 0.38);
+      0 0 36px rgb(229 22 36 / 0.68),
+      0 0 80px rgb(255 36 56 / 0.44),
+      0 0 112px rgb(77 142 255 / 0.38);
   }
 }
 
@@ -153,10 +153,10 @@ button {
   display: none;
 }
 
-/* Chamfered corner clip utility for cyber-phoenix cards */
+/* Deep navy obsidian glass surface */
 .phoenix-card {
   position: relative;
-  background: linear-gradient(155deg, rgb(14 19 34 / 0.9), rgb(8 11 19 / 0.95));
+  background: linear-gradient(155deg, rgb(10 26 64 / 0.86), rgb(6 14 36 / 0.94));
   backdrop-filter: blur(8px);
 }
 @media (min-width: 768px) {

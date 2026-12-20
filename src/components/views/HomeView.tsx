@@ -25,7 +25,7 @@ export default function HomeView() {
       <section className="relative z-10 mx-auto flex min-h-svh max-w-7xl flex-col justify-between px-4 pb-8 pt-24 sm:px-8 sm:pt-28">
         <div className="my-auto max-w-3xl py-4 sm:py-6">
           <div className="mb-5 inline-flex max-w-full items-center gap-2.5 border border-white/15 bg-obsidian/80 px-3 py-1.5 backdrop-blur-md sm:px-3.5">
-            <span className="h-2 w-2 shrink-0 rounded-full bg-neon shadow-[0_0_10px_#00BFFF]" />
+            <span className="h-2 w-2 shrink-0 rounded-full bg-neon shadow-[0_0_10px_#4D8EFF]" />
             <span className="font-display text-[10px] uppercase tracking-[.16em] text-ivory/90 sm:text-[11px] sm:tracking-[.3em]">
               {FEST.collegeName} · Annual TechFest
             </span>
@@ -88,8 +88,8 @@ export default function HomeView() {
                     <span
                       className={`h-1.5 w-1.5 shrink-0 rotate-45 ${
                         isBlue
-                          ? 'bg-neon shadow-[0_0_8px_#00BFFF]'
-                          : 'bg-ember shadow-[0_0_8px_#FF4D1A]'
+                          ? 'bg-neon shadow-[0_0_8px_#4D8EFF]'
+                          : 'bg-ember shadow-[0_0_8px_#E51624]'
                       }`}
                     />
                   </div>

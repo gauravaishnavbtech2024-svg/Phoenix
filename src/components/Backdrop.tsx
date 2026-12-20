@@ -2,7 +2,7 @@
 
 import type { CSSProperties } from 'react'
 
-const EMBER_COLORS = ['#FF2525', '#FF4D1A', '#FF7A18', '#176BFF', '#00BFFF']
+const EMBER_COLORS = ['#E51624', '#FF2438', '#8F0A14', '#1E4FA8', '#4D8EFF']
 
 const EMBERS = Array.from({ length: 24 }, (_, i) => ({
   x: `${(i * 47 + 7) % 100}%`,

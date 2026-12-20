@@ -8,6 +8,7 @@ import Countdown from '@/components/Countdown'
 import { Counter, Reveal } from '@/components/ui'
 import EventVector from '@/components/EventVector'
 import PhoenixTitleReveal from '@/components/PhoenixTitleReveal'
+import PhoenixEmblem from '@/components/PhoenixEmblem'
 
 const STAT_META = [
   'Across 7 tracks',
@@ -23,7 +24,9 @@ export default function HomeView() {
     <>
       {/* Full-Bleed Summit-Inspired Hero + Floating Metrics Bar */}
       <section className="relative z-10 mx-auto flex min-h-svh max-w-7xl flex-col justify-between px-4 pb-8 pt-24 sm:px-8 sm:pt-28">
-        <div className="my-auto max-w-3xl py-4 sm:py-6">
+        <PhoenixEmblem />
+
+        <div className="relative z-10 my-auto max-w-3xl py-4 sm:py-6">
           <div className="mb-5 inline-flex max-w-full items-center gap-2.5 border border-white/15 bg-obsidian/80 px-3 py-1.5 backdrop-blur-md sm:px-3.5">
             <span className="h-2 w-2 shrink-0 rounded-full bg-neon shadow-[0_0_10px_#4D8EFF]" />
             <span className="font-display text-[10px] uppercase tracking-[.16em] text-ivory/90 sm:text-[11px] sm:tracking-[.3em]">
@@ -66,7 +69,7 @@ export default function HomeView() {
         </div>
 
         {/* Floating Metrics Bar */}
-        <div className="phoenix-card relative mt-4 border border-white/15 shadow-[0_18px_60px_rgb(0_0_0/0.75)]">
+        <div className="phoenix-card relative z-10 mt-4 border border-white/15 shadow-[0_18px_60px_rgb(0_0_0/0.75)]">
           <div className="pointer-events-none h-[2px] w-full bg-gradient-to-r from-fire via-amber-flame via-50% to-volt" />
           <div className="grid grid-cols-2 md:grid-cols-4">
             {FEST.stats.map((s, i) => {

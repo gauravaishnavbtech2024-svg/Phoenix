@@ -6,6 +6,7 @@ import { MotionConfig, motion } from 'framer-motion'
 import Backdrop from './Backdrop'
 import Navbar from './Navbar'
 import Footer from './Footer'
+import PhoenixEmblem from './PhoenixEmblem'
 
 export default function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname()
@@ -28,6 +29,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
       </a>
 
       <Backdrop embers />
+      <PhoenixEmblem />
 
       <Navbar />
       <main ref={mainRef} id="main" tabIndex={-1} className="relative z-10 min-h-svh outline-none">

@@ -116,6 +116,8 @@ body {
 
 .font-phoenix {
   font-family: var(--font-phoenix);
+  -webkit-text-stroke: 0.028em #e51624;
+  paint-order: stroke fill;
 }
 
 .glow-phoenix-title {

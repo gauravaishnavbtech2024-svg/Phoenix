@@ -1,5 +1,6 @@
 /**
- * Static centered Phoenix watermark rendered behind all pages of the website at 30% opacity.
+ * Static centered Phoenix watermark rendered behind all pages of the website at 30% opacity,
+ * with softened outer borders and a subtle white glow.
  */
 export default function PhoenixEmblem() {
   return (
@@ -12,13 +13,19 @@ export default function PhoenixEmblem() {
           className="pointer-events-none absolute inset-6 -z-10 rounded-full opacity-55 blur-3xl"
           style={{
             background:
-              'radial-gradient(circle at 50% 48%, rgba(229, 22, 36, 0.26) 0%, rgba(30, 79, 168, 0.32) 52%, transparent 76%)',
+              'radial-gradient(circle at 50% 48%, rgba(255, 255, 255, 0.14) 0%, rgba(229, 22, 36, 0.24) 34%, rgba(30, 79, 168, 0.28) 58%, transparent 78%)',
           }}
         />
         <img
           src="/phoenix-emblem.png"
           alt=""
-          className="h-auto w-full select-none object-contain drop-shadow-[0_0_28px_rgba(229,22,36,0.22)] drop-shadow-[0_0_52px_rgba(77,142,255,0.2)]"
+          style={{
+            WebkitMaskImage:
+              'radial-gradient(ellipse 84% 86% at 50% 50%, black 66%, transparent 100%)',
+            maskImage:
+              'radial-gradient(ellipse 84% 86% at 50% 50%, black 66%, transparent 100%)',
+          }}
+          className="h-auto w-full select-none object-contain blur-[0.45px] drop-shadow-[0_0_16px_rgba(255,255,255,0.34)] drop-shadow-[0_0_34px_rgba(255,255,255,0.16)]"
         />
       </div>
     </div>

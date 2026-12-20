@@ -72,8 +72,13 @@ export default function PhoenixTitleReveal() {
                 'radial-gradient(ellipse at center, rgba(229, 22, 36, 0.55) 0%, rgba(255, 36, 56, 0.24) 48%, transparent 74%)',
             }}
           />
-          <h1 className="font-phoenix glow-phoenix-title text-[clamp(2.85rem,13.5vw,8.8rem)] font-bold leading-[0.95] tracking-[.01em]">
-            {FEST.name}
+          <h1 className="font-phoenix text-[clamp(2.85rem,13.5vw,8.8rem)] font-bold leading-[0.95] tracking-[.01em]">
+            <span className="relative inline-block">
+              <span aria-hidden="true" className="phoenix-letter-glow">
+                {FEST.name}
+              </span>
+              <span className="phoenix-letter-metal absolute inset-0">{FEST.name}</span>
+            </span>
           </h1>
         </div>
         <div className="relative mt-3 flex flex-wrap items-center justify-center gap-4">
@@ -109,9 +114,14 @@ export default function PhoenixTitleReveal() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.2 }}
-            className="font-phoenix glow-phoenix-title text-[clamp(2.85rem,13.5vw,8.8rem)] font-bold leading-[0.95] tracking-[.01em]"
+            className="font-phoenix text-[clamp(2.85rem,13.5vw,8.8rem)] font-bold leading-[0.95] tracking-[.01em]"
           >
-            {FEST.name}
+            <span className="relative inline-block">
+              <span aria-hidden="true" className="phoenix-letter-glow">
+                {FEST.name}
+              </span>
+              <span className="phoenix-letter-metal absolute inset-0">{FEST.name}</span>
+            </span>
           </motion.h1>
         </div>
         <motion.div
@@ -155,7 +165,7 @@ export default function PhoenixTitleReveal() {
 
         <h1
           aria-label={FEST.name}
-          className="font-phoenix glow-phoenix-title text-[clamp(2.85rem,13.5vw,8.8rem)] font-bold leading-[0.95] tracking-[.01em]"
+          className="font-phoenix text-[clamp(2.85rem,13.5vw,8.8rem)] font-bold leading-[0.95] tracking-[.01em]"
         >
           {TITLE_CHARS.map((ch, idx) => {
             const charDelay = 0.16 + (idx / Math.max(1, TITLE_CHARS.length - 1)) * 0.78
@@ -170,9 +180,12 @@ export default function PhoenixTitleReveal() {
                   ease: [0.16, 1, 0.3, 1],
                 }}
                 style={{ willChange: 'transform, opacity' }}
-                className="inline-block"
+                className="relative inline-block"
               >
-                {ch}
+                <span aria-hidden="true" className="phoenix-letter-glow">
+                  {ch}
+                </span>
+                <span className="phoenix-letter-metal absolute inset-0">{ch}</span>
               </motion.span>
             )
           })}

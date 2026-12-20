@@ -24,13 +24,6 @@ export default function HomeView() {
       {/* Full-Bleed Summit-Inspired Hero + Floating Metrics Bar */}
       <section className="relative z-10 mx-auto flex min-h-svh max-w-7xl flex-col justify-between px-4 pb-8 pt-24 sm:px-8 sm:pt-28">
         <div className="mx-auto my-auto flex max-w-4xl flex-col items-center py-4 text-center sm:py-6">
-          <div className="mb-5 inline-flex max-w-full items-center gap-2.5 border border-white/15 bg-obsidian/80 px-3 py-1.5 backdrop-blur-md sm:px-3.5">
-            <span className="h-2 w-2 shrink-0 rounded-full bg-neon shadow-[0_0_10px_#4D8EFF]" />
-            <span className="font-display text-[10px] uppercase tracking-[.16em] text-ivory/90 sm:text-[11px] sm:tracking-[.3em]">
-              {FEST.collegeName} · Annual TechFest
-            </span>
-          </div>
-
           <PhoenixTitleReveal />
 
           <p className="mt-5 max-w-xl px-2 text-base leading-relaxed text-ivory/85 sm:mt-6 sm:text-lg">

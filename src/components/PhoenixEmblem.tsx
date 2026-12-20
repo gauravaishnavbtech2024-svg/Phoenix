@@ -6,7 +6,7 @@ export default function PhoenixEmblem() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed left-1/2 top-1/2 z-[1] w-[min(94vw,520px)] -translate-x-1/2 -translate-y-1/2 opacity-30 sm:w-[min(80vw,640px)] lg:w-[min(60vw,740px)] xl:w-[780px]"
+      className="pointer-events-none fixed left-1/2 top-[55%] z-[1] w-[min(94vw,520px)] -translate-x-1/2 -translate-y-1/2 opacity-30 sm:w-[min(80vw,640px)] lg:w-[min(60vw,740px)] xl:w-[780px]"
     >
       <div className="relative">
         <div

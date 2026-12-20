@@ -22,8 +22,8 @@ export default function HomeView() {
   return (
     <>
       {/* Full-Bleed Summit-Inspired Hero + Floating Metrics Bar */}
-      <section className="relative z-10 mx-auto flex min-h-svh max-w-7xl flex-col justify-between px-4 pb-8 pt-24 sm:px-8 sm:pt-28">
-        <div className="mx-auto my-auto flex max-w-4xl flex-col items-center py-4 text-center sm:py-6">
+      <section className="relative z-10 mx-auto flex min-h-svh max-w-7xl flex-col justify-between px-4 pb-8 pt-28 sm:px-8 sm:pt-32">
+        <div className="mx-auto my-auto flex max-w-4xl flex-col items-center pb-4 pt-8 text-center sm:pb-6 sm:pt-12">
           <PhoenixTitleReveal />
 
           <p className="mt-5 max-w-xl px-2 text-base leading-relaxed text-ivory/85 sm:mt-6 sm:text-lg">

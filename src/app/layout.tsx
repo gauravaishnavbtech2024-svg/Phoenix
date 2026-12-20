@@ -1,19 +1,19 @@
 import type { Metadata, Viewport } from 'next'
-import { Barlow, Chakra_Petch, Graduate } from 'next/font/google'
+import { Graduate, Oswald, Plus_Jakarta_Sans } from 'next/font/google'
 import AppShell from '@/components/AppShell'
 import './globals.css'
 
-const chakra = Chakra_Petch({
+const oswald = Oswald({
   subsets: ['latin'],
   weight: ['500', '600', '700'],
-  variable: '--font-chakra',
+  variable: '--font-oswald',
   display: 'swap',
 })
 
-const barlow = Barlow({
+const jakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  variable: '--font-barlow',
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-jakarta',
   display: 'swap',
 })
 
@@ -42,7 +42,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${chakra.variable} ${barlow.variable} ${graduate.variable}`}>
+    <html lang="en" className={`${oswald.variable} ${jakarta.variable} ${graduate.variable}`}>
       <body>
         <AppShell>{children}</AppShell>
       </body>

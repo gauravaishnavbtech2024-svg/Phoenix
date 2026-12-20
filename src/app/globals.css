@@ -24,9 +24,9 @@
   --color-ivory: #DCE4F2;
   --color-ash: #8FA3C7;
 
-  --font-display: var(--font-chakra), system-ui, sans-serif;
-  --font-body: var(--font-barlow), system-ui, sans-serif;
-  --font-phoenix: var(--font-graduate), var(--font-chakra), system-ui, sans-serif;
+  --font-display: var(--font-oswald), system-ui, sans-serif;
+  --font-body: var(--font-jakarta), system-ui, sans-serif;
+  --font-phoenix: var(--font-graduate), system-ui, sans-serif;
 }
 
 html {

@@ -1,8 +1,11 @@
 'use client'
 
-import { useMemo } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { FEST } from '@/config/fest'
+
+// Persists across client-side route transitions so navigating away and back shows static text
+let hasPlayedTitleReveal = false
 
 const TITLE_CHARS = FEST.name.split('')
 const TAGLINE_CHARS = FEST.tagline.split('')
@@ -37,9 +40,58 @@ const TAGLINE_ASH_MOTES = Array.from({ length: 18 }, (_, i) => ({
  */
 export default function PhoenixTitleReveal() {
   const reduced = useReducedMotion()
+  const [skipAnimation] = useState(() => hasPlayedTitleReveal)
 
   const titleAsh = useMemo(() => TITLE_ASH_MOTES, [])
   const taglineAsh = useMemo(() => TAGLINE_ASH_MOTES, [])
+
+  useEffect(() => {
+    if (skipAnimation) return
+    const mountedAt = performance.now()
+    const timer = setTimeout(() => {
+      hasPlayedTitleReveal = true
+    }, 2150)
+    return () => {
+      clearTimeout(timer)
+      // Avoid marking played during immediate React StrictMode dev remount
+      if (performance.now() - mountedAt > 200) {
+        hasPlayedTitleReveal = true
+      }
+    }
+  }, [skipAnimation])
+
+  if (skipAnimation) {
+    return (
+      <>
+        <div className="relative mx-auto w-fit">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-x-10 -inset-y-4 -z-10 rounded-full blur-3xl"
+            style={{
+              background:
+                'radial-gradient(ellipse at center, rgba(229, 22, 36, 0.55) 0%, rgba(255, 36, 56, 0.24) 48%, transparent 74%)',
+            }}
+          />
+          <h1 className="font-phoenix glow-phoenix-title bg-gradient-to-b from-fire via-ember to-amber-flame bg-clip-text text-[clamp(2.85rem,13.5vw,8.8rem)] font-bold leading-[0.95] tracking-[.01em] text-transparent">
+            {FEST.name}
+          </h1>
+        </div>
+        <div className="relative mt-3 flex flex-wrap items-center justify-center gap-4">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-x-8 -inset-y-3 -z-10 rounded-full blur-2xl"
+            style={{
+              background:
+                'radial-gradient(ellipse at center, rgba(77, 142, 255, 0.48) 0%, rgba(30, 79, 168, 0.26) 52%, transparent 76%)',
+            }}
+          />
+          <p className="glow-inferno-subtitle pl-[.12em] font-display text-[clamp(0.95rem,3.2vw,1.65rem)] font-bold uppercase tracking-[.12em] text-neon sm:pl-[.2em] sm:tracking-[.2em]">
+            {FEST.tagline}
+          </p>
+        </div>
+      </>
+    )
+  }
 
   if (reduced) {
     return (

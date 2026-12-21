@@ -20,7 +20,7 @@ export default function EventVector({ id, category = 'Technical', className = ''
 
   const renderArtwork = (): ReactNode => {
     switch (id) {
-      case 'hackathon-24-hours':
+      case 'novax-27':
         return (
           <g>
             {/* Circuit traces */}

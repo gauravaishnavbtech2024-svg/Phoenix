@@ -102,9 +102,11 @@ function Modal({ ev, onClose }: { ev: FestEvent; onClose: () => void }) {
         <h3 className="mt-6 font-display text-sm uppercase tracking-widest text-neon">
           Rules &amp; regulations
         </h3>
-        <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm text-ivory/75">
+        <ul className="mt-2 list-disc space-y-2.5 pl-5 text-sm leading-relaxed text-ivory/75">
           {ev.rules.map((r, idx) => (
-            <li key={idx}>{r}</li>
+            <li key={idx} className="whitespace-pre-line">
+              {r}
+            </li>
           ))}
         </ul>
 

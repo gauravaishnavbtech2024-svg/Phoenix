@@ -70,8 +70,7 @@ export default function ContactView() {
           <ul className="mt-4 space-y-3">
             {COMMITTEE.map((c, i) => (
               <li key={i} className="phoenix-card border border-white/10 p-4">
-                <p className="text-[10px] uppercase tracking-widest text-neon">{c.role}</p>
-                <p className="mt-1 font-medium text-bone">{c.name}</p>
+                <p className="font-medium text-bone">{c.name}</p>
                 {c.phone && (
                   <p className="mt-1 text-sm text-ash">
                     Contact No.:{' '}
@@ -88,14 +87,6 @@ export default function ContactView() {
           </ul>
 
           <dl className="mt-7 space-y-2.5 border border-white/10 bg-obsidian/60 p-5 text-sm">
-            <div>
-              <dt className="inline text-ash">Email: </dt>
-              <dd className="inline text-bone">{FEST.email ?? 'To be announced'}</dd>
-            </div>
-            <div>
-              <dt className="inline text-ash">Phone: </dt>
-              <dd className="inline text-bone">{FEST.phone ?? 'To be announced'}</dd>
-            </div>
             {(['instagram', 'linkedin', 'youtube'] as const).map((k) => (
               <div key={k}>
                 <dt className="inline capitalize text-ash">{k}: </dt>

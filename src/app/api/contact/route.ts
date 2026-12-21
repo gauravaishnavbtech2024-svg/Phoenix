@@ -1,6 +1,9 @@
 import { NextResponse } from 'next/server'
 import { clean, isHttps, validateContact } from '@/lib/validate'
 
+const DEFAULT_WEBHOOK_URL =
+  'https://script.google.com/macros/s/AKfycbyvXZSIu3kYu4YLDixDwmU9A9zaS7olN2rqOgU9Q1m0zjfOVOe5WNk72EPPu2uFOkc/exec'
+
 export async function POST(req: Request) {
   let body: Record<string, unknown>
   try {
@@ -21,7 +24,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: 'Validation failed.', errors }, { status: 400 })
   }
 
-  const webhookUrl = process.env.GOOGLE_SHEETS_WEBHOOK_URL?.trim() || null
+  const webhookUrl = process.env.GOOGLE_SHEETS_WEBHOOK_URL?.trim() || DEFAULT_WEBHOOK_URL
   if (!isHttps(webhookUrl)) {
     return NextResponse.json({ error: 'unconfigured' }, { status: 503 })
   }

@@ -29,13 +29,10 @@ export default function ContactView() {
       setStatus('sent')
       return
     }
-    if (!isHttps(FEST.formEndpoint)) {
-      setStatus('unconfigured')
-      return
-    }
+    const endpoint = isHttps(FEST.formEndpoint) ? FEST.formEndpoint : '/api/contact'
     setStatus('sending')
     try {
-      const r = await fetch(FEST.formEndpoint, {
+      const r = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
@@ -45,6 +42,10 @@ export default function ContactView() {
           message: v.message.replace(/[<>]/g, '').trim(),
         }),
       })
+      if (r.status === 503) {
+        setStatus('unconfigured')
+        return
+      }
       if (!r.ok) throw new Error(String(r.status))
       setStatus('sent')
       setV(EMPTY)

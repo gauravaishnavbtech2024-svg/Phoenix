@@ -28,10 +28,9 @@ export const FEST = {
   ] as { label: string; value: number; suffix?: string }[],
 }
 
-export const COMMITTEE = [
-  { role: 'Faculty Coordinator', name: 'TODO: Name' },
-  { role: 'Student Coordinator', name: 'TODO: Name' },
-  { role: 'Student Coordinator', name: 'TODO: Name' },
+export const COMMITTEE: { role: string; name: string; phone?: string }[] = [
+  { role: 'Student Coordinator', name: 'Harshit Sharma', phone: '9560501131' },
+  { role: 'Student Coordinator', name: 'Nikhar Mittal', phone: '8006780052' },
 ]
 
 export const NAV = [

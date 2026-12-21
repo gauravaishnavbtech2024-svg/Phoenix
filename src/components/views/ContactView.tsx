@@ -71,7 +71,18 @@ export default function ContactView() {
             {COMMITTEE.map((c, i) => (
               <li key={i} className="phoenix-card border border-white/10 p-4">
                 <p className="text-[10px] uppercase tracking-widest text-neon">{c.role}</p>
-                <p className="mt-1 text-bone">{c.name}</p>
+                <p className="mt-1 font-medium text-bone">{c.name}</p>
+                {c.phone && (
+                  <p className="mt-1 text-sm text-ash">
+                    Contact No.:{' '}
+                    <a
+                      href={`tel:${c.phone}`}
+                      className="text-ivory underline-offset-4 transition hover:text-neon hover:underline"
+                    >
+                      {c.phone}
+                    </a>
+                  </p>
+                )}
               </li>
             ))}
           </ul>

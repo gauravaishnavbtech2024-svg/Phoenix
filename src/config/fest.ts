@@ -5,9 +5,10 @@ export const FEST = {
   name: 'PHOENIX',
   tagline: 'INFERNO REBORN',
   slogan: 'Where Innovation Ignites and Legends Rise.',
-  startDate: null as string | null, // TODO ISO date e.g. '2027-02-20T09:00:00' → enables the countdown (2-day event)
+  startDate: '2027-02-04T09:00:00+05:30' as string | null,
+  dateDisplay: '4th & 5th Feb 2027',
   collegeName: 'The ICFAI University, Jaipur',
-  address: null as string | null, // optional street address; map + directions already work from the place name below
+  address: 'Near Cambay Golf Resort, Agra Road, Jamdoli, Jaipur - 302 031, Rajasthan' as string | null,
   directionsUrl: 'https://www.google.com/maps/dir/?api=1&destination=The+ICFAI+University%2C+Jaipur' as string | null,
   mapEmbedUrl: 'https://www.google.com/maps?q=The+ICFAI+University%2C+Jaipur&output=embed' as string | null,
   mapsPlaceUrl: 'https://maps.app.goo.gl/isiHgMnt4ggzEKvAA' as string | null,

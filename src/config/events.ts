@@ -51,7 +51,7 @@ export const EVENTS: FestEvent[] = [
   },
   {
     id: 'game-jam-24-hours',
-    name: 'Game Jam 24 Hours',
+    name: 'Game Jam',
     category: 'Technical',
     short: 'placeholder',
     description: 'placeholder',
@@ -89,7 +89,7 @@ export const EVENTS: FestEvent[] = [
   },
   {
     id: 'rc-car',
-    name: 'RC Car',
+    name: 'RC RUSH – The Ultimate Racing Showdown',
     category: 'Technical',
     short: 'Design, build, and race your own wireless remote-controlled car.',
     description:
@@ -122,7 +122,7 @@ export const EVENTS: FestEvent[] = [
   },
   {
     id: 'bgmi',
-    name: 'BGMI',
+    name: 'Esports (BGMI)',
     category: 'Fun Game',
     short: 'Squad up and battle for the ultimate Chicken Dinner in BGMI Game Night.',
     description:
@@ -147,7 +147,7 @@ export const EVENTS: FestEvent[] = [
   },
   {
     id: 'free-fire',
-    name: 'Free Fire',
+    name: 'Esports (Free Fire)',
     category: 'Fun Game',
     short: 'Fast-paced survival, strategy, and reflexes to claim the Booyah.',
     description:
@@ -171,7 +171,7 @@ export const EVENTS: FestEvent[] = [
   },
   {
     id: 'cod',
-    name: 'COD',
+    name: 'Esports (COD)',
     category: 'Fun Game',
     short: 'High-stakes Call of Duty Mobile multiplayer combat with your 5-player squad.',
     description:

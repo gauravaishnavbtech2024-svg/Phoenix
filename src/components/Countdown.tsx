@@ -35,20 +35,28 @@ export default function Countdown() {
   ] as const
 
   return (
-    <div className="mt-7 flex flex-wrap justify-center gap-3 sm:gap-4" role="timer" aria-label="Countdown to the festival">
-      {parts.map(([l, n], i) => (
-        <div
-          key={l}
-          className={`min-w-[72px] border bg-obsidian/80 px-3.5 py-2.5 text-center backdrop-blur ${
-            i % 2
-              ? 'border-volt/50 shadow-[0_0_24px_rgb(23_107_255/0.2)]'
-              : 'border-ember/50 shadow-[0_0_24px_rgb(255_77_26/0.2)]'
-          }`}
-        >
-          <div className="font-display text-2xl font-bold text-bone sm:text-3xl">{p(n)}</div>
-          <div className="mt-0.5 text-[10px] uppercase tracking-[.26em] text-ash">{l}</div>
-        </div>
-      ))}
+    <div className="mt-7 flex flex-col items-center gap-4">
+      <div className="inline-flex w-fit items-center gap-3 border border-white/15 bg-obsidian/75 px-4 py-2 backdrop-blur">
+        <span className="h-2 w-2 rounded-full bg-ember shadow-[0_0_10px_#E51624]" />
+        <p className="font-display text-xs uppercase tracking-[.32em] text-ivory">
+          {FEST.dateDisplay}
+        </p>
+      </div>
+      <div className="flex flex-wrap justify-center gap-3 sm:gap-4" role="timer" aria-label="Countdown to the festival">
+        {parts.map(([l, n], i) => (
+          <div
+            key={l}
+            className={`min-w-[72px] border bg-obsidian/80 px-3.5 py-2.5 text-center backdrop-blur ${
+              i % 2
+                ? 'border-volt/50 shadow-[0_0_24px_rgb(30_79_168/0.25)]'
+                : 'border-ember/50 shadow-[0_0_24px_rgb(229_22_36/0.25)]'
+            }`}
+          >
+            <div className="font-display text-2xl font-bold text-bone sm:text-3xl">{p(n)}</div>
+            <div className="mt-0.5 text-[10px] uppercase tracking-[.26em] text-ash">{l}</div>
+          </div>
+        ))}
+      </div>
     </div>
   )
 }

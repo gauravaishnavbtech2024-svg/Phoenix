@@ -46,7 +46,7 @@ export const EVENTS: FestEvent[] = [
       `7. Disqualification\nThe organizing committee reserves the right to disqualify any team at any stage if they:\n• Violate the Code of Conduct or campus rules.\n• Submit plagiarized or pre-existing work.\n• Miss the final submission deadline without prior approval from organizers.`,
       `Note: you must bring sweater/jacket/blanket etc. because of weather.`,
     ],
-    registerUrl: null,
+    registerUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSf9Dr8vUS_4FuMEO_ymjgkrrAzVEVBir1OBqXwo0dfCctovsw/viewform',
     featured: true,
   },
   {
@@ -62,7 +62,7 @@ export const EVENTS: FestEvent[] = [
     prize: 'Up to ₹21,000/-',
     coordinator: 'Nikhar Mittal',
     rules: ['placeholder'],
-    registerUrl: null,
+    registerUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSf9Dr8vUS_4FuMEO_ymjgkrrAzVEVBir1OBqXwo0dfCctovsw/viewform',
   },
   {
     id: 'ipl-auction',
@@ -85,7 +85,7 @@ export const EVENTS: FestEvent[] = [
       'Collusion, price-fixing, and post-auction player trading are prohibited. The organizing committee and auctioneer will have the final authority over all decisions and disputes.',
       'All teams must report at least 15 minutes before the scheduled event. Late arrivals may result in forfeiture of their participation slot.',
     ],
-    registerUrl: null,
+    registerUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSf9Dr8vUS_4FuMEO_ymjgkrrAzVEVBir1OBqXwo0dfCctovsw/viewform',
   },
   {
     id: 'rc-car',
@@ -142,7 +142,7 @@ export const EVENTS: FestEvent[] = [
       "The organizers' decisions regarding disputes, scoring, rule violations, and disqualification will be final.",
       'Note: Any violation of the tournament rules may result in immediate disqualification.',
     ],
-    registerUrl: null,
+    registerUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSf9Dr8vUS_4FuMEO_ymjgkrrAzVEVBir1OBqXwo0dfCctovsw/viewform',
     featured: true,
   },
   {
@@ -167,13 +167,13 @@ export const EVENTS: FestEvent[] = [
       "The tournament organizers' decisions regarding disputes, scoring, and disqualification will be final.",
       'Mobile devices only (Smartphones/Tablets). Emulators and PC software are strictly prohibited.',
     ],
-    registerUrl: null,
+    registerUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSf9Dr8vUS_4FuMEO_ymjgkrrAzVEVBir1OBqXwo0dfCctovsw/viewform',
   },
   {
     id: 'cod',
-    name: 'Esports (COD)',
+    name: 'Esports (Valorant)',
     category: 'Fun Game',
-    short: 'High-stakes Call of Duty Mobile multiplayer combat with your 5-player squad.',
+    short: 'High-stakes tactical 5v5 Valorant multiplayer combat with your squad.',
     description:
       'Get ready for an intense combat experience where strategy, precision, and teamwork determine victory! Enter the battlefield, challenge your opponents, and showcase your shooting skills in thrilling multiplayer action. Stay alert, coordinate with your squad, and fight your way to the top.',
     days: [1],
@@ -184,17 +184,17 @@ export const EVENTS: FestEvent[] = [
     coordinator: 'placeholder',
     rules: [
       'Each team must register 5 players and may include 1 optional substitute. One player must be nominated as captain.',
-      'Only Android, iOS mobile devices and external controllers are allowed. Emulators, PC software, keyboards, and mice are prohibited.',
+      'Only registered Valorant accounts and approved setups are allowed.',
       'Hacks, cheats, scripts, unauthorised third-party applications and account sharing are strictly prohibited. Violators may be disqualified.',
-      'All players must join the match room on time and use their registered COD Mobile accounts.',
+      'All players must join the match room on time and use their registered Valorant accounts.',
       'Abusive language, harassment, intentional match delays and unsportsmanlike behaviour will not be tolerated.',
       'Players must follow referee instructions. Organisers will review disputes and technical issues.',
     ],
-    registerUrl: null,
+    registerUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSf9Dr8vUS_4FuMEO_ymjgkrrAzVEVBir1OBqXwo0dfCctovsw/viewform',
   },
   {
     id: 'ideathon-qr-quest',
-    name: 'Ideathon · QR Quest – The Hidden Campus',
+    name: 'QR Quest – The Hidden Campus',
     category: 'Technical',
     short: 'Explore 5 campus checkpoints, scan QR codes, and solve technical & startup challenges.',
     description:
@@ -219,7 +219,7 @@ export const EVENTS: FestEvent[] = [
       'Teams must complete all challenges within the allotted event time.',
       "The organising committee's decisions will be final.",
     ],
-    registerUrl: null,
+    registerUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSf9Dr8vUS_4FuMEO_ymjgkrrAzVEVBir1OBqXwo0dfCctovsw/viewform',
   },
   {
     id: 'talent-hunt-ramp-walk',
@@ -234,7 +234,7 @@ export const EVENTS: FestEvent[] = [
     prize: 'Exciting Prizes',
     coordinator: 'Vaibhav Satwani',
     rules: ['placeholder'],
-    registerUrl: null,
+    registerUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSf9Dr8vUS_4FuMEO_ymjgkrrAzVEVBir1OBqXwo0dfCctovsw/viewform',
   },
   {
     id: 'talent-hunt-dance',
@@ -265,7 +265,7 @@ export const EVENTS: FestEvent[] = [
       'Any misbehaviour or violation of rules may lead to disqualification.',
       'The decision of the judges and organising committee will be final.',
     ],
-    registerUrl: null,
+    registerUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSf9Dr8vUS_4FuMEO_ymjgkrrAzVEVBir1OBqXwo0dfCctovsw/viewform',
     featured: true,
   },
   {
@@ -295,7 +295,7 @@ export const EVENTS: FestEvent[] = [
       `11. Disqualification\nA participant may be disqualified for:\n• Violating the rules and regulations.\n• Exceeding the allotted time repeatedly.\n• Presenting inappropriate or offensive content.\n• Misconduct or disrupting the event.\n• Providing false registration details.\n• Failure to report at the allotted time.`,
       `12. General Rules\nThe organising committee reserves the right to make changes to the event schedule, rules, or format whenever necessary.\nAll participants are expected to follow the instructions of the event coordinators.\nThe decision of the organising committee shall be final in all matters concerning the event.`,
     ],
-    registerUrl: null,
+    registerUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSf9Dr8vUS_4FuMEO_ymjgkrrAzVEVBir1OBqXwo0dfCctovsw/viewform',
   },
   {
     id: 'treasure-hunt',
@@ -319,7 +319,7 @@ export const EVENTS: FestEvent[] = [
       'Maintain Discipline: Running, pushing, shouting, or creating unnecessary disturbance on campus is not allowed.',
       'Restricted Areas: Teams must not enter staff rooms, laboratories, rooftops, or any restricted area without permission.',
     ],
-    registerUrl: null,
+    registerUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSf9Dr8vUS_4FuMEO_ymjgkrrAzVEVBir1OBqXwo0dfCctovsw/viewform',
   },
   {
     id: 'debate-competition',
@@ -334,7 +334,7 @@ export const EVENTS: FestEvent[] = [
     prize: 'placeholder',
     coordinator: 'Priya Saini',
     rules: ['placeholder'],
-    registerUrl: null,
+    registerUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSf9Dr8vUS_4FuMEO_ymjgkrrAzVEVBir1OBqXwo0dfCctovsw/viewform',
   },
   {
     id: 'poster-making-competition',
@@ -365,7 +365,7 @@ export const EVENTS: FestEvent[] = [
       'Participants must maintain discipline and follow the instructions of the event coordinators.',
       'The decision of the judging panel and organising committee will be final.',
     ],
-    registerUrl: null,
+    registerUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSf9Dr8vUS_4FuMEO_ymjgkrrAzVEVBir1OBqXwo0dfCctovsw/viewform',
   },
   {
     id: 'crime-scene-investigation',
@@ -380,7 +380,7 @@ export const EVENTS: FestEvent[] = [
     prize: 'placeholder',
     coordinator: 'Saumya & Tarika',
     rules: ['placeholder'],
-    registerUrl: null,
+    registerUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSf9Dr8vUS_4FuMEO_ymjgkrrAzVEVBir1OBqXwo0dfCctovsw/viewform',
   },
   {
     id: 'science-quiz',
@@ -409,6 +409,6 @@ export const EVENTS: FestEvent[] = [
       'In case of a tie, a tie-breaker round may be conducted.',
       'The decision of the quizmaster and organising committee will be final.',
     ],
-    registerUrl: null,
+    registerUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSf9Dr8vUS_4FuMEO_ymjgkrrAzVEVBir1OBqXwo0dfCctovsw/viewform',
   },
 ]

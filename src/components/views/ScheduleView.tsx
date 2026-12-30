@@ -7,6 +7,21 @@ import { Notice, Page, Title } from '@/components/ui'
 
 const days = [1, 2]
 
+const day1Ceremonies = [
+  {
+    id: 'registration',
+    when: 'Day 1 · 8:30 AM – 9:30 AM',
+    name: 'Registration',
+    venue: 'Main Registration Desk, IUJ',
+  },
+  {
+    id: 'inauguration',
+    when: 'Day 1 · 10:00 AM – 10:45 AM',
+    name: 'Inauguration',
+    venue: 'Main Venue, Front Lawn, IUJ',
+  },
+]
+
 export default function ScheduleView() {
   const [day, setDay] = useState(days[0])
   const items = EVENTS.filter((e) => e.days.includes(day))
@@ -17,8 +32,8 @@ export default function ScheduleView() {
       <Title kicker="Timeline">Schedule</Title>
       {FEST.placeholderContent && (
         <Notice>
-          Event timings are yet to be announced. Multi-day events appear on both Day 1 and Day 2; events with
-          missing dates are listed under Schedule TBA (placeholder).
+          Multi-day events appear on both Day 1 and Day 2. Any remaining placeholder details will be updated
+          shortly.
         </Notice>
       )}
 
@@ -41,6 +56,19 @@ export default function ScheduleView() {
       </div>
 
       <ol className="relative ml-2 border-l border-white/15 pl-6 sm:ml-4 sm:pl-10">
+        {day === 1 &&
+          day1Ceremonies.map((c) => (
+            <li key={c.id} className="relative pb-8">
+              <span className="absolute -left-[31px] top-2 h-3 w-3 rounded-full bg-neon shadow-[0_0_14px_#4D8EFF] sm:-left-[47px]" />
+              <div className="phoenix-card border border-neon/40 p-5 transition">
+                <p className="font-display text-sm tracking-widest text-neon">{c.when}</p>
+                <h2 className="mt-1.5 font-display text-xl uppercase tracking-wider text-bone">
+                  {c.name}
+                </h2>
+                <p className="mt-1 text-sm text-ash">Venue: {c.venue}</p>
+              </div>
+            </li>
+          ))}
         {items.map((e, i) => (
           <li key={e.id} className="relative pb-8 last:pb-0">
             <span

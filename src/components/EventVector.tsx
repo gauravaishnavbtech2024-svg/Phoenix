@@ -267,6 +267,27 @@ export default function EventVector({ id, category = 'Technical', className = ''
           </g>
         )
 
+      case 'tech-out-of-waste':
+        return (
+          <g>
+            {/* Gear + Circuit Recycle Motif */}
+            <circle cx="160" cy="72" r="32" fill="#0A1A40" stroke="#4D8EFF" strokeWidth="2.2" strokeDasharray="10 6" />
+            <circle cx="160" cy="72" r="16" fill="#07112B" stroke="#E51624" strokeWidth="2.2" />
+            <path d="M160 30v12M160 102v12M118 72h12M190 72h12" stroke="#FF2438" strokeWidth="2.5" strokeLinecap="round" />
+            <path d="M153 72l5 5 10-10" stroke="#FFFFFF" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+          </g>
+        )
+
+      case 'physio-league':
+        return (
+          <g>
+            {/* Basketball & Court Arcs */}
+            <circle cx="160" cy="72" r="34" fill="#0A1A40" stroke="#E51624" strokeWidth="2.4" />
+            <path d="M126 72h68M160 38v68" stroke="#FF2438" strokeWidth="1.8" />
+            <path d="M136 48c14 14 14 34 0 48M184 48c-14 14-14 34 0 48" stroke="#4D8EFF" strokeWidth="1.8" fill="none" />
+          </g>
+        )
+
       case 'science-quiz':
       default:
         return (
